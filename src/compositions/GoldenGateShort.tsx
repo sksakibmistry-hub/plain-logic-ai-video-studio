@@ -16,6 +16,7 @@ export type GoldenGateShortProps = {
   title?: string;
   voiceoverVolume?: number;
   backgroundMusicVolume?: number;
+  sfxVolume?: number;
   showCaptions?: boolean;
 };
 
@@ -1190,7 +1191,8 @@ const Scene7GlobalIconFinale: React.FC = () => {
 
 export const GoldenGateShort: React.FC<GoldenGateShortProps> = ({
   voiceoverVolume = 1.0,
-  backgroundMusicVolume = 0.08,
+  backgroundMusicVolume = 0.14,
+  sfxVolume = 0.22,
   showCaptions = true,
 }) => {
   const frame = useCurrentFrame();
@@ -1200,9 +1202,10 @@ export const GoldenGateShort: React.FC<GoldenGateShortProps> = ({
   const safeVoVol = clampVolume(voiceoverVolume, 1.0, "voiceoverVolume");
   const safeBgVol = clampVolume(
     backgroundMusicVolume,
-    0.08,
+    0.14,
     "backgroundMusicVolume"
   );
+  const safeSfxVol = clampVolume(sfxVolume, 0.22, "sfxVolume");
 
   const activeCue = CAPTION_CUES.find(
     (c) => currentSec >= c.startSec && currentSec <= c.endSec
@@ -1218,11 +1221,10 @@ export const GoldenGateShort: React.FC<GoldenGateShortProps> = ({
       {/* Attached Golden Gate Bridge Voiceover */}
       <Audio src={staticFile("audio/golden-gate-vo.mp3")} volume={safeVoVol} />
 
-      {/* Subtle warm ambient music */}
+      {/* Custom 60s cinematic documentary music */}
       {safeBgVol > 0 && (
         <Audio
-          src={staticFile("audio/sample-bg-music.mp3")}
-          loop
+          src={staticFile("audio/golden-gate-music.mp3")}
           volume={(f) => {
             const fadeIn = interpolate(f, [0, 45], [0, 1], {
               extrapolateLeft: "clamp",
@@ -1237,6 +1239,33 @@ export const GoldenGateShort: React.FC<GoldenGateShortProps> = ({
             return safeBgVol * fadeIn * fadeOut;
           }}
         />
+      )}
+
+      {/* Tailored Golden Gate sound effects */}
+      {safeSfxVol > 0 && (
+        <>
+          <Sequence from={0} durationInFrames={270}>
+            <Audio src={staticFile("audio/gg-sfx-wind-waves.mp3")} volume={safeSfxVol} />
+          </Sequence>
+          <Sequence from={273} durationInFrames={45}>
+            <Audio src={staticFile("audio/gg-sfx-chime.mp3")} volume={safeSfxVol} />
+          </Sequence>
+          <Sequence from={435} durationInFrames={84}>
+            <Audio src={staticFile("audio/gg-sfx-ferry-horn.mp3")} volume={safeSfxVol * 0.82} />
+          </Sequence>
+          <Sequence from={627} durationInFrames={36}>
+            <Audio src={staticFile("audio/gg-sfx-whoosh.mp3")} volume={safeSfxVol * 1.1} />
+          </Sequence>
+          <Sequence from={1101} durationInFrames={36}>
+            <Audio src={staticFile("audio/gg-sfx-whoosh.mp3")} volume={safeSfxVol * 1.1} />
+          </Sequence>
+          <Sequence from={1170} durationInFrames={102}>
+            <Audio src={staticFile("audio/gg-sfx-foghorn.mp3")} volume={safeSfxVol * 0.9} />
+          </Sequence>
+          <Sequence from={1446} durationInFrames={45}>
+            <Audio src={staticFile("audio/gg-sfx-chime.mp3")} volume={safeSfxVol * 0.9} />
+          </Sequence>
+        </>
       )}
 
       <Sequence from={0} durationInFrames={275}>
