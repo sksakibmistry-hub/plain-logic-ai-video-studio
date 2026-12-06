@@ -2,6 +2,11 @@ import React from "react";
 import { Composition } from "remotion";
 import { BridgeTest } from "./compositions/BridgeTest";
 import { BridgeTestV2 } from "./compositions/BridgeTestV2";
+import {
+  MediaStudio,
+  calculateMediaStudioMetadata,
+} from "./compositions/MediaStudio";
+import { MillauViaduct } from "./compositions/MillauViaduct";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -29,6 +34,110 @@ export const RemotionRoot: React.FC = () => {
           title: "Anatomy of a Suspension Bridge",
           subtitle: "Plain Logic AI Video Studio • Documentary Motion Test",
           showLabels: true,
+        }}
+      />
+      <Composition
+        id="MediaStudio"
+        component={MediaStudio}
+        durationInFrames={240}
+        fps={30}
+        width={1920}
+        height={1080}
+        calculateMetadata={calculateMediaStudioMetadata}
+        defaultProps={{
+          backgroundMusic: {
+            src: "audio/sample-bg-music.mp3",
+            volume: 0.22,
+            loop: true,
+            fadeInSeconds: 1,
+            fadeOutSeconds: 1.5,
+          },
+          voiceover: {
+            src: "audio/sample-voiceover.mp3",
+            volume: 0.9,
+            startAtSeconds: 0.2,
+          },
+          scenes: [
+            {
+              id: "intro-image",
+              durationInSeconds: 3.5,
+              media: {
+                type: "image",
+                src: "images/sample-studio-card.png",
+                fit: "cover",
+                scale: 1,
+                positionX: 50,
+                positionY: 50,
+                motion: "kenBurns",
+              },
+              kicker: "Plain Logic AI Video Studio",
+              title: "Reusable Media Engine",
+              subtitle: "Local Images, Video Clips, Voiceover & Music",
+              animatedText: [
+                "Supports PNG, JPG, WebP, MP4, WebM & Audio",
+                "Independent music & voiceover volume controls",
+              ],
+              textPlacement: "bottomLeft",
+              theme: "dark",
+              transition: "fade",
+              transitionDurationSeconds: 0.5,
+            },
+            {
+              id: "motion-video",
+              durationInSeconds: 3.5,
+              media: {
+                type: "video",
+                src: "videos/sample-motion-clip.mp4",
+                fit: "cover",
+                scale: 1.02,
+                positionX: 50,
+                positionY: 50,
+                motion: "panRight",
+                startFromSeconds: 0,
+                videoVolume: 0,
+              },
+              kicker: "Scene 02 • Local MP4 Clip",
+              title: "Smooth Transitions & Panning",
+              subtitle: "Configurable scene durations and media framing",
+              textPlacement: "center",
+              theme: "dark",
+              transition: "crossfade",
+              transitionDurationSeconds: 0.6,
+            },
+            {
+              id: "closing-card",
+              durationInSeconds: 2.5,
+              media: {
+                type: "image",
+                src: "images/sample-studio-card.png",
+                fit: "cover",
+                scale: 1.05,
+                positionX: 50,
+                positionY: 40,
+                motion: "zoomOut",
+              },
+              kicker: "Cloud Ready",
+              title: "Rendered Automatically via GitHub Actions",
+              textPlacement: "bottomLeft",
+              theme: "dark",
+              transition: "fade",
+              transitionDurationSeconds: 0.5,
+            },
+          ],
+        }}
+      />
+      <Composition
+        id="MillauViaduct"
+        component={MillauViaduct}
+        durationInFrames={1500}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          title: "Millau Viaduct, France",
+          voiceoverVolume: 1.0,
+          backgroundMusicVolume: 0.1,
+          showSubtitles: true,
         }}
       />
     </>
