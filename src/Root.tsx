@@ -7,6 +7,7 @@ import {
   calculateMediaStudioMetadata,
 } from "./compositions/MediaStudio";
 import { MillauViaduct } from "./compositions/MillauViaduct";
+import { GoldenGateShort } from "./compositions/GoldenGateShort";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -138,6 +139,20 @@ export const RemotionRoot: React.FC = () => {
           voiceoverVolume: 1.0,
           backgroundMusicVolume: 0.1,
           showSubtitles: true,
+        }}
+      />
+      <Composition
+        id="GoldenGateShort"
+        component={GoldenGateShort}
+        durationInFrames={1800}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          title: "The Golden Gate Bridge",
+          voiceoverVolume: 1.0,
+          backgroundMusicVolume: 0.08,
+          showCaptions: true,
         }}
       />
     </>
