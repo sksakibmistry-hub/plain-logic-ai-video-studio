@@ -56,7 +56,9 @@ jobs:
             libxfixes3 \
             libxcomposite1 \
             libxdamage1 \
-            libgbm-dev
+            libgbm-dev \
+            libgl1 \
+            libegl1
 
       - name: Ensure Remotion browser is installed
         run: pnpm exec remotion browser ensure
@@ -99,7 +101,7 @@ jobs:
           '
 
       - name: Render MP4 video with Remotion
-        run: pnpm exec remotion render src/index.ts "${RENDER_COMPOSITION_ID}" "${RENDER_OUTPUT_PATH}" --props=./input-props.json
+        run: pnpm exec remotion render src/index.ts "${RENDER_COMPOSITION_ID}" "${RENDER_OUTPUT_PATH}" --props=./input-props.json --gl=swangle
 
       - name: Upload rendered MP4 artifact
         uses: actions/upload-artifact@v4
