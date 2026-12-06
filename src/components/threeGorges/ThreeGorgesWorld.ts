@@ -53,7 +53,12 @@ export class ThreeGorgesWorld {
 
   private strataTop: THREE.Mesh;
   private excavationCut: THREE.Mesh;
-  private damBlocks: { mesh: THREE.Mesh; targetY: number; order: number }[] = [];
+  private damBlocks: {
+    mesh: THREE.Mesh;
+    targetY: number;
+    order: number;
+    isPowerhouseCut: boolean;
+  }[] = [];
   private cranes: { group: THREE.Group; jib: THREE.Group; cable: THREE.Mesh }[] = [];
 
   private upstreamWaterGrid: AnimatedWaveGrid;
@@ -89,13 +94,13 @@ export class ThreeGorgesWorld {
     this.renderer.setSize(width, height, false);
     this.renderer.setPixelRatio(1);
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = THREE.BasicShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.08;
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0xeef4fa);
-    this.scene.fog = new THREE.FogExp2(0xeef4fa, 0.0052);
+    this.scene.fog = new THREE.FogExp2(0xeef4fa, 0.0045);
 
     this.camera = new THREE.PerspectiveCamera(54, width / height, 0.25, 240);
     this.camera.position.set(0, 14, 36);
@@ -107,7 +112,7 @@ export class ThreeGorgesWorld {
     const sun = new THREE.DirectionalLight(0xfff7ed, 2.0);
     sun.position.set(34, 48, 28);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.mapSize.set(512, 512);
     sun.shadow.camera.near = 5;
     sun.shadow.camera.far = 140;
     sun.shadow.camera.left = -45;
@@ -189,6 +194,23 @@ export class ThreeGorgesWorld {
     leftRidge2.position.set(-39, 16, 22);
     leftRidge2.castShadow = true;
     this.scene.add(leftRidge2);
+
+    // Closer 9:16 portrait canyon slopes & distant Three Gorges horizon peaks
+    const canyonPeaks: [number, number, number, number, number, THREE.Material][] = [
+      [-23, 8, -26, 12, 20, greenMid],
+      [-21, 7, -46, 14, 22, greenDark],
+      [-24, 6, 14, 10, 16, greenDark],
+      [25, 8, -24, 13, 21, greenMid],
+      [23, 7, -46, 14, 22, greenDark],
+      [26, 6, 16, 11, 17, greenDark],
+      [-9, 9, -64, 18, 24, greenMid],
+      [11, 10, -68, 20, 26, greenDark],
+    ];
+    canyonPeaks.forEach(([px, py, pz, r, h, mat]) => {
+      const peak = new THREE.Mesh(new THREE.ConeGeometry(r, h, 6), mat);
+      peak.position.set(px, py, pz);
+      this.scene.add(peak);
+    });
 
     // Right bank massif + carved inner terrace (moves/carves during diversion channel scene)
     const rightOuter = new THREE.Mesh(new THREE.BoxGeometry(34, 18, 136), rockBank);
@@ -336,6 +358,7 @@ export class ThreeGorgesWorld {
         mesh: lowerMesh,
         targetY: lowerTargetY,
         order: c * 0.4,
+        isPowerhouseCut,
       });
 
       const upperMesh = new THREE.Mesh(
@@ -351,6 +374,7 @@ export class ThreeGorgesWorld {
         mesh: upperMesh,
         targetY: upperTargetY,
         order: 6.5 + c * 0.4,
+        isPowerhouseCut,
       });
 
       // Powerhouse front cutaway door mesh (hides internal chamber until Scene 6)
@@ -445,20 +469,29 @@ export class ThreeGorgesWorld {
       });
     }
 
-    // 8. Hydroelectric Powerhouse Cutaway Interior (X = -11.8, Y = 1.0, Z = 0)
-    const chamber = new THREE.Mesh(
-      new THREE.BoxGeometry(7.2, 6.2, 4.4),
-      new THREE.MeshStandardMaterial({
-        color: 0x1e293b,
-        side: THREE.BackSide,
-        roughness: 0.8,
-      })
-    );
-    chamber.position.set(-11.8, 1.4, 0.2);
-    this.scene.add(chamber);
+    // 8. Hydroelectric Powerhouse Cutaway Interior (open front Z > 0 for clean cutaway view)
+    const chamberMat = new THREE.MeshStandardMaterial({
+      color: 0x1e293b,
+      roughness: 0.8,
+    });
+    const backWall = new THREE.Mesh(new THREE.BoxGeometry(7.6, 6.4, 0.5), chamberMat);
+    backWall.position.set(-11.8, 1.5, -2.0);
+    this.scene.add(backWall);
 
-    this.powerhouseLight = new THREE.PointLight(0xfef3c7, 0, 18);
-    this.powerhouseLight.position.set(-11.8, 3.0, 2.6);
+    const floorPad = new THREE.Mesh(new THREE.BoxGeometry(7.6, 0.5, 4.6), chamberMat);
+    floorPad.position.set(-11.8, -1.6, 0.2);
+    this.scene.add(floorPad);
+
+    const sideWallL = new THREE.Mesh(new THREE.BoxGeometry(0.4, 6.4, 4.6), chamberMat);
+    sideWallL.position.set(-15.5, 1.5, 0.2);
+    this.scene.add(sideWallL);
+
+    const sideWallR = new THREE.Mesh(new THREE.BoxGeometry(0.4, 6.4, 4.6), chamberMat);
+    sideWallR.position.set(-8.1, 1.5, 0.2);
+    this.scene.add(sideWallR);
+
+    this.powerhouseLight = new THREE.PointLight(0xfef3c7, 0, 22);
+    this.powerhouseLight.position.set(-11.8, 3.4, 4.2);
     this.scene.add(this.powerhouseLight);
 
     // Curved penstock intake pipe
@@ -660,7 +693,6 @@ export class ThreeGorgesWorld {
         Math.cos(x * 0.4 + sec * (speed * 0.7)) * (amp * 0.55);
     }
     pos.needsUpdate = true;
-    grid.mesh.geometry.computeVertexNormals();
   }
 
   private projectPoint(x: number, y: number, z: number): { x: number; y: number; visible: boolean } {
@@ -755,7 +787,12 @@ export class ThreeGorgesWorld {
         : state.index > 3
           ? 1
           : 0;
-    this.damBlocks.forEach(({ mesh, targetY, order }) => {
+    const inPowerhouse = id === "powerhouse";
+    this.damBlocks.forEach(({ mesh, targetY, order, isPowerhouseCut }) => {
+      if (inPowerhouse && isPowerhouseCut) {
+        mesh.visible = false;
+        return;
+      }
       const normOrder = order / 13.0;
       const localP = smoothstep(normOrder * 0.72, normOrder * 0.72 + 0.28, damBuildP);
       mesh.visible = localP > 0.02;
@@ -823,11 +860,10 @@ export class ThreeGorgesWorld {
     });
 
     // 8. Hydroelectric Powerhouse Cutaway (Scene 6)
-    const inPowerhouse = id === "powerhouse";
     if (this.powerhouseWallDoor) {
       this.powerhouseWallDoor.visible = !inPowerhouse && state.index >= 4;
     }
-    this.powerhouseLight.intensity = inPowerhouse ? 3.2 : 0;
+    this.powerhouseLight.intensity = inPowerhouse ? 4.5 : 0;
 
     if (inPowerhouse || state.index > 5) {
       const spinSpeed = inPowerhouse ? 6.5 : 3.0;
@@ -961,14 +997,14 @@ export class ThreeGorgesWorld {
       case "powerhouse": {
         // Fly through dam wall into powerhouse cutaway + rotate around turbine/generator
         const enter = smoothstep(0.0, 0.3, t);
-        const orbit = lerp(-0.25, 0.42, smoothstep(0.3, 1.0, t));
-        const dist = lerp(14, 7.6, enter);
+        const orbit = lerp(-0.22, 0.38, smoothstep(0.3, 1.0, t));
+        const dist = lerp(15, 9.6, enter);
         this.camera.position.set(
           -11.8 + Math.sin(orbit) * dist,
-          lerp(4.0, 2.0, enter),
+          lerp(4.4, 2.4, enter),
           0.4 + Math.cos(orbit) * dist
         );
-        this.camera.lookAt(-11.8, lerp(1.6, 2.2, smoothstep(0.5, 1.0, t)), 0.2);
+        this.camera.lookAt(-11.8, lerp(1.6, 2.4, smoothstep(0.5, 1.0, t)), 0.2);
         break;
       }
       case "shipLocks": {
