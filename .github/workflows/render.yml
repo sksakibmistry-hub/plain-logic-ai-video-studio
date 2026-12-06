@@ -1,0 +1,110 @@
+name: Render Remotion Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition_id:
+        description: "Remotion composition ID to render (e.g., BridgeTest)"
+        required: true
+        default: "BridgeTest"
+        type: string
+      props_json:
+        description: "JSON props object passed to the composition (e.g., {\"title\":\"My Video\"})"
+        required: false
+        default: "{}"
+        type: string
+      output_filename:
+        description: "Optional MP4 filename inside out/ (defaults to <composition_id>.mp4)"
+        required: false
+        default: ""
+        type: string
+
+jobs:
+  render:
+    name: Render Video on Ubuntu Linux
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install project dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck project
+        run: pnpm run typecheck
+
+      - name: Install Linux dependencies for Chrome Headless Shell
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libnss3 \
+            libdbus-1-3 \
+            libatk1.0-0 \
+            libasound2t64 \
+            libxrandr2 \
+            libxkbcommon-dev \
+            libxfixes3 \
+            libxcomposite1 \
+            libxdamage1 \
+            libgbm-dev
+
+      - name: Ensure Remotion browser is installed
+        run: pnpm exec remotion browser ensure
+
+      - name: Prepare inputs and validate JSON props
+        env:
+          COMPOSITION_ID: ${{ inputs.composition_id }}
+          PROPS_JSON: ${{ inputs.props_json }}
+          OUTPUT_FILENAME: ${{ inputs.output_filename }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const compId = (process.env.COMPOSITION_ID || "").trim();
+            if (!/^[A-Za-z0-9_-]+$/.test(compId)) {
+              console.error("Invalid composition_id:", compId);
+              process.exit(1);
+            }
+            const rawProps = (process.env.PROPS_JSON || "{}").trim() || "{}";
+            let parsed;
+            try {
+              parsed = JSON.parse(rawProps);
+            } catch (err) {
+              console.error("Invalid JSON in props_json:", err.message);
+              process.exit(1);
+            }
+            if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+              console.error("props_json must be a JSON object");
+              process.exit(1);
+            }
+            fs.writeFileSync("input-props.json", JSON.stringify(parsed, null, 2));
+
+            let outName = (process.env.OUTPUT_FILENAME || "").trim() || `${compId}.mp4`;
+            outName = outName.replace(/[^A-Za-z0-9._-]/g, "_");
+            if (!outName.endsWith(".mp4")) {
+              outName += ".mp4";
+            }
+            const outPath = `out/${outName}`;
+            fs.mkdirSync("out", { recursive: true });
+            fs.appendFileSync(process.env.GITHUB_ENV, `RENDER_COMPOSITION_ID=${compId}\nRENDER_OUTPUT_PATH=${outPath}\nRENDER_ARTIFACT_NAME=${outName}\n`);
+          '
+
+      - name: Render MP4 video with Remotion
+        run: pnpm exec remotion render src/index.ts "${RENDER_COMPOSITION_ID}" "${RENDER_OUTPUT_PATH}" --props=./input-props.json
+
+      - name: Upload rendered MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.RENDER_ARTIFACT_NAME }}
+          path: ${{ env.RENDER_OUTPUT_PATH }}
+          if-no-files-found: error
+          retention-days: 14

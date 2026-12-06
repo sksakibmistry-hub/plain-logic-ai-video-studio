@@ -1,0 +1,24 @@
+{
+  "name": "plain-logic-ai-video-studio",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.22.0",
+  "description": "AI-powered YouTube video production system built with Remotion",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts BridgeTest out/bridge-test.mp4",
+    "compositions": "remotion compositions src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "5.9.3"
+  }
+}
