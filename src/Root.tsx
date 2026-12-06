@@ -8,6 +8,11 @@ import {
 } from "./compositions/MediaStudio";
 import { MillauViaduct } from "./compositions/MillauViaduct";
 import { GoldenGateShort } from "./compositions/GoldenGateShort";
+import {
+  ThreeGorgesDam,
+  calculateThreeGorgesMetadata,
+} from "./compositions/ThreeGorgesDam";
+import { DEFAULT_THREE_GORGES_SCENES } from "./components/threeGorges/threeGorgesConfig";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -152,6 +157,22 @@ export const RemotionRoot: React.FC = () => {
           title: "The Golden Gate Bridge",
           voiceoverVolume: 1.0,
           backgroundMusicVolume: 0.08,
+          showCaptions: true,
+        }}
+      />
+      <Composition
+        id="ThreeGorgesDam"
+        component={ThreeGorgesDam}
+        durationInFrames={2445}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={calculateThreeGorgesMetadata}
+        defaultProps={{
+          scenes: DEFAULT_THREE_GORGES_SCENES,
+          voiceoverVolume: 1.0,
+          backgroundMusicVolume: 0.11,
+          sfxVolume: 0.16,
           showCaptions: true,
         }}
       />
