@@ -7,6 +7,7 @@ import {
   calculateMediaStudioMetadata,
 } from "./compositions/MediaStudio";
 import { MillauViaduct } from "./compositions/MillauViaduct";
+import { MillauViaductV2 } from "./compositions/MillauViaductV2";
 import { GoldenGateShort } from "./compositions/GoldenGateShort";
 import {
   ThreeGorgesDam,
@@ -143,6 +144,21 @@ export const RemotionRoot: React.FC = () => {
           title: "Millau Viaduct, France",
           voiceoverVolume: 1.0,
           backgroundMusicVolume: 0.1,
+          showSubtitles: true,
+        }}
+      />
+      <Composition
+        id="MillauViaductV2"
+        component={MillauViaductV2}
+        durationInFrames={1500}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          title: "Millau Viaduct, France",
+          voiceoverVolume: 1.0,
+          backgroundMusicVolume: 0.09,
+          sfxVolume: 0.2,
           showSubtitles: true,
         }}
       />
