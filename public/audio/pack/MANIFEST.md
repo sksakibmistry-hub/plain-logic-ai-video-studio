@@ -1,0 +1,45 @@
+# Plain Logic Documentary Sound Pack (`public/audio/pack/`)
+
+All 30 audio assets in this pack are **CC0 1.0 Universal (Public Domain)**—safe for commercial YouTube monetization with no copyright restrictions. All files are normalized (`-16 LUFS` for one-shot SFX, `-20 LUFS` for ambience & music beds) and encoded at 192 kbps MP3.
+
+## 1. Transitions (`transitions/`)
+- `whoosh-fast.mp3` — Crisp air whoosh (Freesound `830856` via `Barty-Bart/motion-graphics`, CC0 1.0)
+- `whoosh-quick.mp3` — Short snappy swoosh (Freesound `393811`, CC0 1.0)
+- `whoosh-swipe.mp3` — Clean UI swipe swoosh (Freesound `786514`, CC0 1.0)
+- `whoosh-deep.mp3` — Deep cinematic sweep (Freesound `169867` by Halgrimm, CC0 1.0)
+- `riser-short.mp3` — Short anticipation riser (Freesound `685256`, CC0 1.0)
+- `card-slide-up.mp3` — Card/panel maximize slide (Kenney Interface Audio, CC0 1.0)
+- `card-slide-down.mp3` — Card/panel minimize slide (Kenney Interface Audio, CC0 1.0)
+
+## 2. Impacts & Reveals (`impacts/`)
+- `bass-hit-soft.mp3` — Soft low-end thud (Kenney Impact Audio, CC0 1.0)
+- `bass-hit-cinematic.mp3` — Deep cinematic reveal hit (Freesound `177242`, CC0 1.0)
+- `dramatic-hit.mp3` — Punchy accent hit (Freesound `524817`, CC0 1.0)
+- `data-reveal.mp3` — Tech data reveal pulse (Freesound `511418`, CC0 1.0)
+
+## 3. Diagram, Map & UI Foley (`foley/`)
+- `paper-slide.mp3` — Paper/blueprint sheet slide (Freesound `352914` by Kingofgamers_cz, CC0 1.0)
+- `pencil-draw.mp3` — Pencil/pen line drawing stroke (Freesound `234016` by rivernile7, CC0 1.0)
+- `marker-swipe.mp3` — Marker highlight swipe (Freesound `377124` by TubbsMedia, CC0 1.0)
+- `digital-tick.mp3` — Subtle numeric tick (Freesound `528561`, CC0 1.0)
+- `counter-typing.mp3` — Digital counter/data roll (Freesound `416777`, CC0 1.0)
+- `map-pin-drop.mp3` — Map marker pop/drop (Kenney Interface Audio, CC0 1.0)
+- `pop-in.mp3` — Smooth pop-in cue (Freesound `824189`, CC0 1.0)
+- `soft-bell.mp3` — Soft notification bell (Freesound `571513`, CC0 1.0)
+- `glass-confirm.mp3` — Clean glass confirmation chime (Kenney Interface Audio, CC0 1.0)
+
+## 4. Engineering & Mechanical (`engineering/`)
+- `metal-clank.mp3` — Light metallic clank (Freesound `524130` by tomoisace, CC0 1.0)
+- `steel-lock.mp3` — Structural steel lock (`code4fukui/sound-cc0` `steel1.wav`, CC0 1.0)
+- `mechanical-switch.mp3` — Crisp mechanical switch (`code4fukui/sound-cc0` `switch1.wav`, CC0 1.0)
+- `electric-pulse.mp3` — Electrical/energy hum pulse (Freesound `733506` by chungus43A, CC0 1.0)
+
+## 5. Natural Ambience Beds (`ambience/`)
+- `wind-valley.mp3` — Gentle valley breeze (Freesound `697217` by dhallcomposer, CC0 1.0)
+- `river-flow.mp3` — Flowing river water bed (Freesound `352962` by Shain_T, CC0 1.0)
+- `city-traffic-distant.mp3` — Distant traffic ambience (Freesound `330427` by janbezouska, CC0 1.0)
+
+## 6. Documentary Background Music (`music/`)
+- `curious-ambience.mp3` — Curious minimal documentary bed (Freesound `503244` by Reg1n0ld, CC0 1.0)
+- `morning-piano-ambient.mp3` — Warm inspiring piano ambience (Freesound `582038` by Bigvegie, CC0 1.0)
+- `mellow-documentary.mp3` — Calm neutral underscore (Freesound `632681` by bainmack, CC0 1.0)
