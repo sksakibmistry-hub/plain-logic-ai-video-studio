@@ -14,8 +14,13 @@ export const MILLAU_V2_CAPTIONS: MillauCaptionCue[] = [
   },
   {
     startSec: 2.2,
-    endSec: 6.5,
-    text: "The tallest point of this bridge reaches 343 metres.",
+    endSec: 4.45,
+    text: "The tallest point of this bridge",
+  },
+  {
+    startSec: 4.45,
+    endSec: 6.55,
+    text: "reaches 343 metres.",
     accentWord: "343 metres",
   },
   {
@@ -26,14 +31,26 @@ export const MILLAU_V2_CAPTIONS: MillauCaptionCue[] = [
   },
   {
     startSec: 8.85,
-    endSec: 13.2,
-    text: "Imagine you're driving from northern France towards the Mediterranean coast.",
-    accentWord: "Mediterranean",
+    endSec: 11.15,
+    text: "Imagine you're driving from northern France",
+    accentWord: "northern France",
+  },
+  {
+    startSec: 11.15,
+    endSec: 13.25,
+    text: "towards the Mediterranean coast.",
+    accentWord: "Mediterranean coast",
   },
   {
     startSec: 13.3,
+    endSec: 16.95,
+    text: "Before this bridge existed, you could get stuck",
+    accentWord: "get stuck",
+  },
+  {
+    startSec: 16.95,
     endSec: 19.65,
-    text: "Before this bridge existed, you could get stuck driving through the Millau valley, especially during busy holiday periods.",
+    text: "driving through the Millau valley on busy holidays.",
     accentWord: "Millau valley",
   },
   {
@@ -50,14 +67,26 @@ export const MILLAU_V2_CAPTIONS: MillauCaptionCue[] = [
   },
   {
     startSec: 26.05,
-    endSec: 31.1,
-    text: "The bridge stands on seven concrete piers, which support a continuous steel deck.",
+    endSec: 28.65,
+    text: "The bridge stands on seven concrete piers,",
     accentWord: "seven concrete piers",
   },
   {
+    startSec: 28.65,
+    endSec: 31.1,
+    text: "which support a continuous steel deck.",
+    accentWord: "steel deck",
+  },
+  {
     startSec: 31.15,
+    endSec: 34.05,
+    text: "Seven steel pylons rise above the deck,",
+    accentWord: "Seven steel pylons",
+  },
+  {
+    startSec: 34.05,
     endSec: 36.7,
-    text: "Seven steel pylons rise above the deck, with diagonal cables connecting them to the bridge.",
+    text: "with diagonal cables connecting them to the bridge.",
     accentWord: "diagonal cables",
   },
   {
@@ -68,9 +97,15 @@ export const MILLAU_V2_CAPTIONS: MillauCaptionCue[] = [
   },
   {
     startSec: 40.0,
-    endSec: 48.8,
-    text: "The entire bridge is 2,460 metres long, and its tallest mast reaches 343 metres above its base.",
+    endSec: 43.75,
+    text: "The entire bridge is 2,460 metres long,",
     accentWord: "2,460 metres",
+  },
+  {
+    startSec: 43.75,
+    endSec: 48.8,
+    text: "and its tallest mast reaches 343 metres above its base.",
+    accentWord: "343 metres",
   },
 ];
 

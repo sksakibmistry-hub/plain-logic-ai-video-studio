@@ -3,10 +3,8 @@ import {
   AbsoluteFill,
   Img,
   interpolate,
-  spring,
   staticFile,
   useCurrentFrame,
-  useVideoConfig,
 } from "remotion";
 import {
   CameraStage,
@@ -14,7 +12,11 @@ import {
   SceneTransitionShell,
 } from "../../studio2d/CameraStage";
 import { StudioSvgDefs } from "../../studio2d/SvgDefs";
-import { SvgCalloutPin, useAnimatedMetric } from "../../studio2d/primitives";
+import {
+  CenteredEditorialHeader,
+  SvgCalloutPin,
+  useAnimatedMetric,
+} from "../../studio2d/primitives";
 import { EASE_OUT_EXPO, STUDIO_THEME } from "../../studio2d/theme";
 
 const PIER_X = [240, 480, 720, 960, 1200, 1440, 1680];
@@ -23,18 +25,15 @@ const DECK_Y = 470;
 const PYLON_TOP_Y = [275, 255, 235, 215, 235, 255, 275];
 
 /**
- * Scene 4: Iris reveal into high-res aerial Millau Valley photo + sweeping vector highlight.
+ * Scene 4: Full-bleed aerial reveal (millau-v2-aerial-valley.jpg) with clean centered header.
  */
 export const ViaductRevealScene: React.FC<{ duration: number }> = ({
   duration,
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-
-  const cardPop = spring({
-    frame: frame - 14,
-    fps,
-    config: { damping: 16, stiffness: 110 },
+  const headerReveal = interpolate(frame, [10, 28], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
   });
   const horizonSweep = interpolate(frame, [16, 75], [0, 1920], {
     easing: EASE_OUT_EXPO,
@@ -69,12 +68,11 @@ export const ViaductRevealScene: React.FC<{ duration: number }> = ({
           <AbsoluteFill
             style={{
               background:
-                "linear-gradient(180deg, rgba(7,17,33,0.45) 0%, rgba(7,17,33,0.12) 45%, rgba(7,17,33,0.72) 100%)",
+                "linear-gradient(180deg, rgba(7,17,33,0.48) 0%, rgba(7,17,33,0.12) 45%, rgba(7,17,33,0.75) 100%)",
             }}
           />
         </ParallaxLayer>
 
-        {/* Animated blueprint horizon sweep */}
         <ParallaxLayer depth={1.0}>
           <svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
             <line
@@ -90,45 +88,14 @@ export const ViaductRevealScene: React.FC<{ duration: number }> = ({
           </svg>
         </ParallaxLayer>
 
-        <ParallaxLayer depth={1.1}>
-          <div
-            style={{
-              position: "absolute",
-              top: 76,
-              left: 96,
-              opacity: cardPop,
-              transform: `translateY(${(1 - cardPop) * 20}px)`,
-              background: STUDIO_THEME.colors.slateCard,
-              border: "1.5px solid rgba(56, 189, 248, 0.45)",
-              borderRadius: 18,
-              padding: "22px 32px",
-              maxWidth: 660,
-              boxShadow: "0 20px 50px rgba(2, 6, 23, 0.55)",
-            }}
-          >
-            <div
-              style={{
-                fontSize: 15,
-                fontWeight: 800,
-                letterSpacing: "0.2em",
-                textTransform: "uppercase",
-                color: STUDIO_THEME.colors.skyBlue,
-              }}
-            >
-              The Engineering Breakthrough
-            </div>
-            <h2
-              style={{
-                fontSize: 46,
-                fontWeight: 900,
-                color: "#ffffff",
-                margin: "8px 0 0",
-                lineHeight: 1.15,
-              }}
-            >
-              Spanning High Above the Tarn Valley
-            </h2>
-          </div>
+        <ParallaxLayer depth={1.08}>
+          <CenteredEditorialHeader
+            kicker="The Solution"
+            title="Engineers Built the Millau Viaduct"
+            highlightText="Millau Viaduct"
+            accentColor={STUDIO_THEME.colors.skyBlue}
+            opacity={headerReveal}
+          />
         </ParallaxLayer>
       </CameraStage>
     </SceneTransitionShell>
@@ -137,7 +104,7 @@ export const ViaductRevealScene: React.FC<{ duration: number }> = ({
 
 /**
  * Scene 5: Colourful layered 2D Tarn Valley anatomy construction
- * (7 concrete piers -> continuous steel deck -> 7 steel pylons -> diagonal cables).
+ * with clean single centered phase header (zero corner widgets).
  */
 export const StructuralAnatomyScene: React.FC<{ duration: number }> = ({
   duration,
@@ -171,6 +138,15 @@ export const StructuralAnatomyScene: React.FC<{ duration: number }> = ({
     extrapolateRight: "clamp",
   });
 
+  const phaseMeta =
+    frame < 84
+      ? { step: "Layer 01 / 04", title: "7 Concrete Piers", hl: "7 Concrete Piers" }
+      : frame < 156
+        ? { step: "Layer 02 / 04", title: "Continuous Steel Deck", hl: "Steel Deck" }
+        : frame < 222
+          ? { step: "Layer 03 / 04", title: "7 Steel Pylons", hl: "7 Steel Pylons" }
+          : { step: "Layer 04 / 04", title: "Diagonal Stay Cables", hl: "Diagonal Stay Cables" };
+
   return (
     <SceneTransitionShell durationInFrames={duration} fadeInFrames={14} fadeOutFrames={14}>
       <CameraStage
@@ -180,7 +156,6 @@ export const StructuralAnatomyScene: React.FC<{ duration: number }> = ({
           { frame: duration, x: -30, y: -18, zoom: 1.07 },
         ]}
       >
-        {/* Depth 0.2: Vibrant sky & drifting vector clouds */}
         <ParallaxLayer depth={0.2} baseScale={1.08}>
           <svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
             <StudioSvgDefs prefix="s5" />
@@ -194,7 +169,6 @@ export const StructuralAnatomyScene: React.FC<{ duration: number }> = ({
           </svg>
         </ParallaxLayer>
 
-        {/* Depth 0.45: Far blue plateau ridges */}
         <ParallaxLayer depth={0.45} baseScale={1.06}>
           <svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
             <StudioSvgDefs prefix="s5f" />
@@ -206,7 +180,6 @@ export const StructuralAnatomyScene: React.FC<{ duration: number }> = ({
           </svg>
         </ParallaxLayer>
 
-        {/* Depth 0.75: Sunlit Tarn Valley hills & shimmering river */}
         <ParallaxLayer depth={0.75} baseScale={1.04}>
           <svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
             <StudioSvgDefs prefix="s5m" />
@@ -218,7 +191,6 @@ export const StructuralAnatomyScene: React.FC<{ duration: number }> = ({
               d="M -60 660 Q 460 870, 960 890 Q 1460 870, 1980 650 L 1980 1080 L -60 1080 Z"
               fill="url(#s5m-hill-mid)"
             />
-            {/* Tarn River curving under center span */}
             <path
               d="M 850 845 Q 980 875, 920 960 Q 860 1025, 1080 1080 L 1220 1080 Q 1030 1015, 1070 950 Q 1120 875, 1005 840 Z"
               fill="url(#s5m-river)"
@@ -226,12 +198,10 @@ export const StructuralAnatomyScene: React.FC<{ duration: number }> = ({
           </svg>
         </ParallaxLayer>
 
-        {/* Depth 1.0: Hero 2D Layered Bridge Construction */}
         <ParallaxLayer depth={1.0}>
           <svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
             <StudioSvgDefs prefix="s5h" />
 
-            {/* 7 Concrete Piers with dual-face sunlit/shadow shading */}
             <g filter="url(#s5h-shadow)">
               {PIER_X.map((x, idx) => {
                 const delay = idx * 0.08;
@@ -245,17 +215,14 @@ export const StructuralAnatomyScene: React.FC<{ duration: number }> = ({
                 const topY = baseY - (baseY - DECK_Y) * localP;
                 return (
                   <g key={`pier-${x}`}>
-                    {/* Left sunlit face */}
                     <polygon
                       points={`${x - 20},${baseY} ${x},${baseY} ${x},${topY} ${x - 13},${topY}`}
                       fill="url(#s5h-concrete-light)"
                     />
-                    {/* Right shadow face */}
                     <polygon
                       points={`${x},${baseY} ${x + 20},${baseY} ${x + 13},${topY} ${x},${topY}`}
                       fill="url(#s5h-concrete-shadow)"
                     />
-                    {/* Pier index badge */}
                     <circle cx={x} cy={baseY + 26} r="17" fill="#071121" stroke="#38bdf8" strokeWidth="2" opacity={localP} />
                     <text
                       x={x}
@@ -273,7 +240,6 @@ export const StructuralAnatomyScene: React.FC<{ duration: number }> = ({
               })}
             </g>
 
-            {/* Continuous Steel Deck */}
             <g filter="url(#s5h-shadow)">
               <rect
                 x="70"
@@ -283,7 +249,6 @@ export const StructuralAnatomyScene: React.FC<{ duration: number }> = ({
                 rx="4"
                 fill="url(#s5h-steel-deck)"
               />
-              {/* Bright metallic top rim highlight */}
               <rect
                 x="70"
                 y={DECK_Y - 14}
@@ -294,7 +259,6 @@ export const StructuralAnatomyScene: React.FC<{ duration: number }> = ({
               />
             </g>
 
-            {/* Animated tiny vehicles gliding across finished deck */}
             {deckProgress > 0.8 && (
               <g>
                 <rect x={carTravel} y={DECK_Y - 22} width="26" height="8" rx="3" fill="#fbbf24" />
@@ -302,7 +266,6 @@ export const StructuralAnatomyScene: React.FC<{ duration: number }> = ({
               </g>
             )}
 
-            {/* Diagonal Stay Cables (10 per mast) */}
             {PIER_X.map((x, idx) => {
               const pylonTop = PYLON_TOP_Y[idx];
               return [-95, -72, -50, -30, -14, 14, 30, 50, 72, 95].map((dx, cIdx) => {
@@ -326,7 +289,6 @@ export const StructuralAnatomyScene: React.FC<{ duration: number }> = ({
               });
             })}
 
-            {/* 7 Tapered Steel Pylons */}
             {PIER_X.map((x, idx) => {
               const topY =
                 DECK_Y - 14 - (DECK_Y - 14 - PYLON_TOP_Y[idx]) * pylonsProgress;
@@ -347,71 +309,13 @@ export const StructuralAnatomyScene: React.FC<{ duration: number }> = ({
           </svg>
         </ParallaxLayer>
 
-        {/* Depth 1.1: Foreground Step Pills & Header */}
-        <ParallaxLayer depth={1.1}>
-          <div
-            style={{
-              position: "absolute",
-              top: 64,
-              left: 96,
-              right: 96,
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-            }}
-          >
-            <div
-              style={{
-                background: STUDIO_THEME.colors.slateCard,
-                border: "1.5px solid rgba(56, 189, 248, 0.35)",
-                borderRadius: 16,
-                padding: "16px 26px",
-              }}
-            >
-              <div
-                style={{
-                  fontSize: 14,
-                  fontWeight: 800,
-                  letterSpacing: "0.2em",
-                  color: STUDIO_THEME.colors.skyBlue,
-                  textTransform: "uppercase",
-                }}
-              >
-                Structural Anatomy
-              </div>
-              <div style={{ fontSize: 34, fontWeight: 900, color: "#ffffff", marginTop: 4 }}>
-                Built in Four Coordinated Layers
-              </div>
-            </div>
-
-            <div style={{ display: "flex", gap: 12 }}>
-              {[
-                { label: "7 Concrete Piers", active: piersProgress > 0.2 },
-                { label: "Steel Deck", active: deckProgress > 0.2 },
-                { label: "7 Steel Pylons", active: pylonsProgress > 0.2 },
-                { label: "Diagonal Cables", active: cablesProgress > 0.2 },
-              ].map((pill) => (
-                <div
-                  key={pill.label}
-                  style={{
-                    padding: "12px 18px",
-                    borderRadius: 12,
-                    background: pill.active
-                      ? "rgba(14, 165, 233, 0.9)"
-                      : "rgba(15, 23, 42, 0.72)",
-                    border: pill.active
-                      ? "2px solid #bae6fd"
-                      : "1.5px solid rgba(148, 163, 184, 0.35)",
-                    color: "#ffffff",
-                    fontSize: 17,
-                    fontWeight: 700,
-                  }}
-                >
-                  {pill.label}
-                </div>
-              ))}
-            </div>
-          </div>
+        <ParallaxLayer depth={1.08}>
+          <CenteredEditorialHeader
+            kicker={phaseMeta.step}
+            title={phaseMeta.title}
+            highlightText={phaseMeta.hl}
+            accentColor={STUDIO_THEME.colors.amberGold}
+          />
         </ParallaxLayer>
       </CameraStage>
     </SceneTransitionShell>
@@ -447,26 +351,21 @@ export const CableStayedForceScene: React.FC<{ duration: number }> = ({
           <svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
             <StudioSvgDefs prefix="s6h" />
 
-            {/* Valley bedrock base */}
             <path d="M 0 885 Q 960 855, 1920 885 L 1920 1080 L 0 1080 Z" fill="#06281e" />
 
-            {/* Hero Center Concrete Pier */}
             <g filter="url(#s6h-shadow)">
               <polygon points="905,890 960,890 960,575 922,575" fill="url(#s6h-concrete-light)" />
               <polygon points="960,890 1015,890 998,575 960,575" fill="url(#s6h-concrete-shadow)" />
 
-              {/* Steel Deck */}
               <rect x="180" y="550" width="1560" height="28" rx="6" fill="url(#s6h-steel-deck)" />
 
-              {/* Hero Steel Pylon */}
-              <polygon points="932,550 960,550 960,130 950,130" fill="url(#s6h-steel-pylon)" />
-              <polygon points="960,550 988,550 970,130 960,130" fill="#64748b" />
+              <polygon points="932,550 960,550 960,180 950,180" fill="url(#s6h-steel-pylon)" />
+              <polygon points="960,550 988,550 970,180 960,180" fill="#64748b" />
             </g>
 
-            {/* Diagonal Stay Cables with animated cyan tension flow */}
             {[-540, -450, -360, -270, -180, -90, 90, 180, 270, 360, 450, 540].map(
               (dx, i) => {
-                const startY = 170 + Math.abs(i - 5.5) * 26;
+                const startY = 210 + Math.abs(i - 5.5) * 24;
                 const endX = 960 + dx;
                 return (
                   <g key={dx}>
@@ -494,10 +393,9 @@ export const CableStayedForceScene: React.FC<{ duration: number }> = ({
               }
             )}
 
-            {/* Downward compression flow along pylon & pier */}
             <line
               x1="960"
-              y1="210"
+              y1="250"
               x2="960"
               y2="865"
               stroke="#fbbf24"
@@ -507,42 +405,41 @@ export const CableStayedForceScene: React.FC<{ duration: number }> = ({
               filter="url(#s6h-glow)"
             />
 
-            {/* Callout Pins */}
             <SvgCalloutPin
               startFrame={10}
               targetX={670}
-              targetY={405}
+              targetY={420}
               elbowX={570}
-              elbowY={295}
-              boxX={270}
-              boxY={268}
-              boxWidth={290}
+              elbowY={315}
+              boxX={255}
+              boxY={288}
+              boxWidth={305}
               label="TENSION CABLES"
               sublabel="Carry roadway load up to pylon"
               accent="#22d3ee"
             />
             <SvgCalloutPin
-              startFrame={22}
+              startFrame={24}
               targetX={960}
-              targetY={300}
+              targetY={330}
               elbowX={1135}
-              elbowY={220}
+              elbowY={260}
               boxX={1145}
-              boxY={194}
-              boxWidth={305}
+              boxY={234}
+              boxWidth={320}
               label="COMPRESSION PYLON"
               sublabel="Transfers weight into concrete pier"
               accent="#fbbf24"
             />
             <SvgCalloutPin
-              startFrame={34}
+              startFrame={38}
               targetX={960}
               targetY={740}
               elbowX={1135}
               elbowY={700}
               boxX={1145}
               boxY={674}
-              boxWidth={290}
+              boxWidth={305}
               label="CONCRETE PIER"
               sublabel="Anchored deep into valley floor"
               accent="#38bdf8"
@@ -550,33 +447,13 @@ export const CableStayedForceScene: React.FC<{ duration: number }> = ({
           </svg>
         </ParallaxLayer>
 
-        <ParallaxLayer depth={1.1}>
-          <div
-            style={{
-              position: "absolute",
-              top: 66,
-              left: 96,
-              background: STUDIO_THEME.colors.slateCard,
-              border: "1.5px solid rgba(34, 211, 238, 0.5)",
-              borderRadius: 16,
-              padding: "16px 28px",
-            }}
-          >
-            <div
-              style={{
-                fontSize: 14,
-                fontWeight: 800,
-                letterSpacing: "0.2em",
-                color: STUDIO_THEME.colors.electricCyan,
-                textTransform: "uppercase",
-              }}
-            >
-              Engineering Principle
-            </div>
-            <div style={{ fontSize: 40, fontWeight: 900, color: "#ffffff", marginTop: 4 }}>
-              Cable-Stayed Bridge
-            </div>
-          </div>
+        <ParallaxLayer depth={1.08}>
+          <CenteredEditorialHeader
+            kicker="Engineering Principle"
+            title="Cable-Stayed Bridge"
+            highlightText="Cable-Stayed"
+            accentColor={STUDIO_THEME.colors.electricCyan}
+          />
         </ParallaxLayer>
       </CameraStage>
     </SceneTransitionShell>
@@ -584,7 +461,8 @@ export const CableStayedForceScene: React.FC<{ duration: number }> = ({
 };
 
 /**
- * Scene 7: Panoramic aerial finale (millau-v2-panoramic.jpg) with animated dimensions.
+ * Scene 7: Panoramic aerial finale (millau-v2-panoramic.jpg) with inline
+ * arc & mast measurement badges integrated directly onto the bridge.
  */
 export const PanoramicFinaleScene: React.FC<{ duration: number }> = ({
   duration,
@@ -597,6 +475,10 @@ export const PanoramicFinaleScene: React.FC<{ duration: number }> = ({
   });
   const heightReveal = interpolate(frame, [105, 165], [0, 1], {
     easing: EASE_OUT_EXPO,
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const outroReveal = interpolate(frame, [205, 240], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -628,16 +510,15 @@ export const PanoramicFinaleScene: React.FC<{ duration: number }> = ({
           <AbsoluteFill
             style={{
               background:
-                "linear-gradient(180deg, rgba(7,17,33,0.48) 0%, rgba(7,17,33,0.14) 45%, rgba(7,17,33,0.78) 100%)",
+                "linear-gradient(180deg, rgba(7,17,33,0.45) 0%, rgba(7,17,33,0.12) 45%, rgba(7,17,33,0.78) 100%)",
             }}
           />
         </ParallaxLayer>
 
-        {/* Animated 2D Dimension Overlay tracing the real bridge curve */}
+        {/* Integrated inline dimension curves & badges directly over the bridge */}
         <ParallaxLayer depth={1.0}>
           <svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
             <StudioSvgDefs prefix="s7" />
-            {/* Span length arc along viaduct deck in panoramic photo */}
             <path
               d="M 40 612 Q 720 465, 1745 148"
               stroke="#38bdf8"
@@ -648,104 +529,99 @@ export const PanoramicFinaleScene: React.FC<{ duration: number }> = ({
               filter="url(#s7-glow)"
             />
 
-            {/* Vertical 343m ruler aligned to foreground tallest mast */}
+            {/* 2,460 m inline badge floating cleanly above the center span */}
+            <g opacity={Math.min(1, spanDraw * 2)}>
+              <rect
+                x="835"
+                y="290"
+                width="310"
+                height="78"
+                rx="16"
+                fill="rgba(7, 17, 33, 0.9)"
+                stroke="#38bdf8"
+                strokeWidth="2.5"
+              />
+              <text
+                x="990"
+                y="319"
+                textAnchor="middle"
+                fill="#7dd3fc"
+                fontSize="14"
+                fontWeight="800"
+                letterSpacing="0.16em"
+              >
+                TOTAL LENGTH
+              </text>
+              <text
+                x="990"
+                y="355"
+                textAnchor="middle"
+                fill="#ffffff"
+                fontSize="32"
+                fontWeight="900"
+              >
+                {lengthNum.toLocaleString("en-US")} m
+              </text>
+            </g>
+
+            {/* Vertical 343m ruler & badge directly beside the foreground mast */}
             <g opacity={heightReveal}>
               <line
                 x1="418"
                 y1="262"
                 x2="418"
-                y2="940"
+                y2="920"
                 stroke="#fbbf24"
                 strokeWidth="4.5"
                 strokeDasharray="10 8"
                 filter="url(#s7-glow)"
               />
               <circle cx="418" cy="262" r="7" fill="#fbbf24" />
-              <circle cx="418" cy="940" r="7" fill="#fbbf24" />
+              <circle cx="418" cy="920" r="7" fill="#fbbf24" />
+
+              <rect
+                x="452"
+                y="620"
+                width="260"
+                height="78"
+                rx="16"
+                fill="rgba(7, 17, 33, 0.92)"
+                stroke="#fbbf24"
+                strokeWidth="2.5"
+              />
+              <text
+                x="582"
+                y="649"
+                textAnchor="middle"
+                fill="#fde68a"
+                fontSize="14"
+                fontWeight="800"
+                letterSpacing="0.16em"
+              >
+                TALLEST MAST
+              </text>
+              <text
+                x="582"
+                y="685"
+                textAnchor="middle"
+                fill="#ffffff"
+                fontSize="32"
+                fontWeight="900"
+              >
+                {mastNum} m
+              </text>
             </g>
           </svg>
         </ParallaxLayer>
 
-        {/* Documentary Dimension Cards */}
-        <ParallaxLayer depth={1.1}>
-          <div
-            style={{
-              position: "absolute",
-              top: 72,
-              left: 96,
-              display: "flex",
-              gap: 24,
-            }}
-          >
-            <div
-              style={{
-                background: STUDIO_THEME.colors.slateCard,
-                border: "1.5px solid rgba(56, 189, 248, 0.55)",
-                borderRadius: 18,
-                padding: "20px 30px",
-                boxShadow: "0 18px 44px rgba(2, 6, 23, 0.55)",
-              }}
-            >
-              <div
-                style={{
-                  fontSize: 14,
-                  fontWeight: 800,
-                  letterSpacing: "0.18em",
-                  color: STUDIO_THEME.colors.skyBlue,
-                  textTransform: "uppercase",
-                }}
-              >
-                Total Bridge Length
-              </div>
-              <div style={{ fontSize: 54, fontWeight: 900, color: "#ffffff", marginTop: 4 }}>
-                {lengthNum.toLocaleString("en-US")} m
-              </div>
-            </div>
-
-            <div
-              style={{
-                opacity: heightReveal,
-                background: STUDIO_THEME.colors.slateCard,
-                border: "1.5px solid rgba(251, 191, 36, 0.6)",
-                borderRadius: 18,
-                padding: "20px 30px",
-                boxShadow: "0 18px 44px rgba(2, 6, 23, 0.55)",
-              }}
-            >
-              <div
-                style={{
-                  fontSize: 14,
-                  fontWeight: 800,
-                  letterSpacing: "0.18em",
-                  color: STUDIO_THEME.colors.amberGold,
-                  textTransform: "uppercase",
-                }}
-              >
-                Tallest Mast Height
-              </div>
-              <div style={{ fontSize: 54, fontWeight: 900, color: "#ffffff", marginTop: 4 }}>
-                {mastNum} m
-              </div>
-            </div>
-          </div>
-
-          <div
-            style={{
-              position: "absolute",
-              top: 76,
-              right: 96,
-              padding: "12px 22px",
-              borderRadius: 999,
-              background: "rgba(7, 17, 33, 0.85)",
-              border: "1.5px solid rgba(148, 163, 184, 0.35)",
-              color: "#e2e8f0",
-              fontSize: 18,
-              fontWeight: 800,
-              letterSpacing: "0.22em",
-            }}
-          >
-            PLAIN LOGIC
-          </div>
+        <ParallaxLayer depth={1.08}>
+          <CenteredEditorialHeader
+            kicker="Plain Logic"
+            title="2,460 Metres Long • 343 Metres Tall"
+            highlightText="2,460 Metres"
+            accentColor={STUDIO_THEME.colors.amberGold}
+            opacity={outroReveal}
+          />
         </ParallaxLayer>
       </CameraStage>
     </SceneTransitionShell>

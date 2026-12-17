@@ -157,8 +157,8 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           title: "Millau Viaduct, France",
           voiceoverVolume: 1.0,
-          backgroundMusicVolume: 0.09,
-          sfxVolume: 0.2,
+          backgroundMusicVolume: 0.08,
+          sfxVolume: 0.34,
           showSubtitles: true,
         }}
       />
