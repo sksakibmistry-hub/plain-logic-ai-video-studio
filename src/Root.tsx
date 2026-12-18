@@ -10,6 +10,7 @@ import { MillauViaduct } from "./compositions/MillauViaduct";
 import { MillauViaductV2 } from "./compositions/MillauViaductV2";
 import { CanakkaleBridge } from "./compositions/CanakkaleBridge";
 import { HongKongZhuhaiMacaoBridge } from "./compositions/HongKongZhuhaiMacaoBridge";
+import { AkashiKaikyoBridge } from "./compositions/AkashiKaikyoBridge";
 import { GoldenGateShort } from "./compositions/GoldenGateShort";
 import {
   ThreeGorgesDam,
@@ -188,6 +189,21 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
         defaultProps={{
           title: "Hong Kong–Zhuhai–Macao Bridge",
+          voiceoverVolume: 1.0,
+          backgroundMusicVolume: 0.09,
+          sfxVolume: 0.34,
+          showSubtitles: true,
+        }}
+      />
+      <Composition
+        id="AkashiKaikyoBridge"
+        component={AkashiKaikyoBridge}
+        durationInFrames={1450}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          title: "Akashi Kaikyō Bridge",
           voiceoverVolume: 1.0,
           backgroundMusicVolume: 0.09,
           sfxVolume: 0.34,
