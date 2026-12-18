@@ -9,6 +9,7 @@ import {
 import { MillauViaduct } from "./compositions/MillauViaduct";
 import { MillauViaductV2 } from "./compositions/MillauViaductV2";
 import { CanakkaleBridge } from "./compositions/CanakkaleBridge";
+import { HongKongZhuhaiMacaoBridge } from "./compositions/HongKongZhuhaiMacaoBridge";
 import { GoldenGateShort } from "./compositions/GoldenGateShort";
 import {
   ThreeGorgesDam,
@@ -172,6 +173,21 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
         defaultProps={{
           title: "1915 Çanakkale Bridge",
+          voiceoverVolume: 1.0,
+          backgroundMusicVolume: 0.09,
+          sfxVolume: 0.34,
+          showSubtitles: true,
+        }}
+      />
+      <Composition
+        id="HongKongZhuhaiMacaoBridge"
+        component={HongKongZhuhaiMacaoBridge}
+        durationInFrames={1365}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          title: "Hong Kong–Zhuhai–Macao Bridge",
           voiceoverVolume: 1.0,
           backgroundMusicVolume: 0.09,
           sfxVolume: 0.34,
