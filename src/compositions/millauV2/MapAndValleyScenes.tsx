@@ -34,8 +34,8 @@ const samplePolyline = (
 
 /**
  * Scene 3: Part A (0-185f) Animated 2D France transit map;
- *          Part B (150-430f) Camera zoom into layered 2D Millau Valley Gorge & Traffic Jam.
- * Clean centered framing with zero corner HUD clutter.
+ *          Part B (150-430f) Camera zoom into layered 2D Millau Valley Gorge & Traffic Jam
+ *          with limestone cliff strata, town silhouettes, and animated delay timer.
  */
 export const FranceMapAndBottleneckScene: React.FC<{ duration: number }> = ({
   duration,
@@ -65,6 +65,10 @@ export const FranceMapAndBottleneckScene: React.FC<{ duration: number }> = ({
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   }).toFixed(1);
+  const clockAngle = interpolate(frame, [250, 395], [0, 270], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
   const totalRouteLen = 620;
   const routeDashOffset = interpolate(routeProgress, [0, 1], [totalRouteLen, 0]);
@@ -87,7 +91,7 @@ export const FranceMapAndBottleneckScene: React.FC<{ duration: number }> = ({
                 <rect width="1920" height="1080" fill="#07192f" />
                 <rect width="1920" height="1080" fill="url(#s3map-grid)" />
                 <ellipse cx="420" cy="480" rx="460" ry="520" fill="#0c345a" opacity="0.55" />
-                <ellipse cx="1450" cy="860" rx="520" ry="300" fill="#0284c7" opacity="0.32" />
+                <ellipse cx="1450" cy="860" rx="520" ry="300" fill="#0284c7" opacity="0.34" />
                 <text
                   x="1330"
                   y="900"
@@ -111,13 +115,24 @@ export const FranceMapAndBottleneckScene: React.FC<{ duration: number }> = ({
                     stroke="#38bdf8"
                     strokeWidth="3.5"
                   />
+                  {/* Topographical elevation rings */}
                   <ellipse
                     cx="1005"
                     cy="610"
-                    rx="155"
-                    ry="112"
+                    rx="195"
+                    ry="140"
+                    fill="none"
+                    stroke="rgba(56,189,248,0.22)"
+                    strokeWidth="1.5"
+                    strokeDasharray="6 6"
+                  />
+                  <ellipse
+                    cx="1005"
+                    cy="610"
+                    rx="145"
+                    ry="104"
                     fill="#1e4976"
-                    stroke="rgba(125,211,252,0.35)"
+                    stroke="rgba(125,211,252,0.4)"
                     strokeWidth="2"
                   />
                 </g>
@@ -151,7 +166,7 @@ export const FranceMapAndBottleneckScene: React.FC<{ duration: number }> = ({
                 </text>
 
                 <g transform={`translate(${carPos.x}, ${carPos.y})`}>
-                  <circle r="19" fill="#fbbf24" opacity="0.28" />
+                  <circle r="20" fill="#fbbf24" opacity="0.3" />
                   <rect x="-13" y="-7.5" width="26" height="15" rx="5" fill="#fbbf24" stroke="#071121" strokeWidth="2" />
                 </g>
 
@@ -160,9 +175,9 @@ export const FranceMapAndBottleneckScene: React.FC<{ duration: number }> = ({
                     <circle
                       cx="1005"
                       cy="615"
-                      r={26 * bottleneckPulse}
+                      r={28 * bottleneckPulse}
                       fill="#f43f5e"
-                      opacity="0.3"
+                      opacity="0.32"
                     />
                     <circle cx="1005" cy="615" r="11" fill="#f43f5e" stroke="#ffffff" strokeWidth="3" />
                     <rect
@@ -232,10 +247,23 @@ export const FranceMapAndBottleneckScene: React.FC<{ duration: number }> = ({
             <ParallaxLayer depth={0.85} baseScale={1.05}>
               <svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
                 <StudioSvgDefs prefix="s3gm" />
-                <path d="M -60 360 Q 380 490, 820 820 L -60 1080 Z" fill="url(#s3gm-hill-warm)" />
-                <path d="M 1980 340 Q 1520 490, 1100 820 L 1980 1080 Z" fill="url(#s3gm-hill-mid)" />
+                {/* Left & right plateau hillsides */}
+                <path d="M -60 350 Q 380 490, 820 820 L -60 1080 Z" fill="url(#s3gm-hill-warm)" />
+                <path d="M 1980 330 Q 1520 490, 1100 820 L 1980 1080 Z" fill="url(#s3gm-hill-mid)" />
+                {/* Limestone cliff strata bands */}
+                <path
+                  d="M -60 375 Q 190 420, 390 505 L 335 535 Q 150 455, -60 415 Z"
+                  fill="#a8a29e"
+                  opacity="0.45"
+                />
+                <path
+                  d="M 1980 365 Q 1710 425, 1510 510 L 1565 540 Q 1750 460, 1980 405 Z"
+                  fill="#a8a29e"
+                  opacity="0.4"
+                />
                 <path d="M 540 810 Q 960 885, 1380 810 L 1980 1080 L -60 1080 Z" fill="#064e3b" />
 
+                {/* Tarn River */}
                 <path
                   d="M 1050 640 Q 940 725, 1020 810 Q 1080 880, 920 990"
                   stroke="url(#s3gm-river)"
@@ -244,6 +272,15 @@ export const FranceMapAndBottleneckScene: React.FC<{ duration: number }> = ({
                   fill="none"
                 />
 
+                {/* Small Millau valley village rooftops */}
+                {[820, 855, 895, 930, 1085, 1120].map((hx, i) => (
+                  <g key={hx} transform={`translate(${hx}, ${748 + (i % 2) * 14})`}>
+                    <rect width="26" height="16" fill="#e2e8f0" rx="2" />
+                    <polygon points="-2,0 13,-10 28,0" fill="#c2410c" />
+                  </g>
+                ))}
+
+                {/* Winding bottleneck road */}
                 <path
                   d="M 110 470 Q 430 535, 360 630 Q 280 715, 680 780 Q 960 825, 1260 790 Q 1540 745, 1790 520"
                   stroke="#1e293b"
@@ -297,14 +334,44 @@ export const FranceMapAndBottleneckScene: React.FC<{ duration: number }> = ({
                   fill="#ef4444"
                   opacity="0.22"
                 />
+
+                {/* Inline animated clock dial right above the valley jam */}
+                <g transform="translate(960, 620)">
+                  <rect
+                    x="-115"
+                    y="-40"
+                    width="230"
+                    height="80"
+                    rx="16"
+                    fill="rgba(127, 29, 29, 0.93)"
+                    stroke="#fb7185"
+                    strokeWidth="2.5"
+                  />
+                  <circle cx="-68" cy="0" r="22" fill="#071121" stroke="#fda4af" strokeWidth="2.5" />
+                  <line
+                    x1="-68"
+                    y1="0"
+                    x2={-68 + Math.cos((clockAngle * Math.PI) / 180) * 14}
+                    y2={Math.sin((clockAngle * Math.PI) / 180) * 14}
+                    stroke="#fbbf24"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                  />
+                  <text x="-32" y="-4" fill="#fecdd3" fontSize="13" fontWeight="800" letterSpacing="0.08em">
+                    VALLEY DELAY
+                  </text>
+                  <text x="-32" y="22" fill="#ffffff" fontSize="24" fontWeight="900">
+                    {delayHours}+ HRS
+                  </text>
+                </g>
               </svg>
             </ParallaxLayer>
 
             <ParallaxLayer depth={1.08}>
               <CenteredEditorialHeader
-                kicker={`Millau Valley Bottleneck • ${delayHours}+ hrs delay`}
+                kicker="Holiday Bottleneck"
                 title="Gridlock on Narrow Valley Roads"
-                highlightText={`${delayHours}+ hrs`}
+                highlightText="Gridlock"
                 accentColor="#fb7185"
               />
             </ParallaxLayer>

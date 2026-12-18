@@ -10,6 +10,7 @@ import {
 } from "remotion";
 import { clampVolume } from "../components/mediaValidation";
 import { DocumentaryCaptionBar } from "../studio2d/primitives";
+import { STUDIO_SFX_PACK } from "../studio2d/sfxCatalog";
 import { STUDIO_THEME } from "../studio2d/theme";
 import {
   MILLAU_V2_CAPTIONS,
@@ -38,7 +39,7 @@ export type MillauViaductV2Props = {
 export const MillauViaductV2: React.FC<MillauViaductV2Props> = ({
   title = "Millau Viaduct, France",
   voiceoverVolume = 1.0,
-  backgroundMusicVolume = 0.08,
+  backgroundMusicVolume = 0.09,
   sfxVolume = 0.34,
   showSubtitles = true,
 }) => {
@@ -49,7 +50,7 @@ export const MillauViaductV2: React.FC<MillauViaductV2Props> = ({
   const safeVoVol = clampVolume(voiceoverVolume, 1.0, "voiceoverVolume");
   const safeBgVol = clampVolume(
     backgroundMusicVolume,
-    0.08,
+    0.09,
     "backgroundMusicVolume"
   );
   const safeSfxVol = clampVolume(sfxVolume, 0.34, "sfxVolume");
@@ -65,22 +66,22 @@ export const MillauViaductV2: React.FC<MillauViaductV2Props> = ({
         fontFamily: STUDIO_THEME.fontFamily,
       }}
     >
-      {/* Voiceover track */}
+      {/* Primary Voiceover */}
       <Audio src={staticFile("audio/mb1.mp3")} volume={safeVoVol} />
 
-      {/* Subtle background music with smooth intro/outro fades */}
+      {/* Atmospheric documentary underscore (CC0 Curious Ambience) */}
       {safeBgVol > 0 && (
         <Audio
-          src={staticFile("audio/sample-bg-music.mp3")}
+          src={staticFile(STUDIO_SFX_PACK.music.curiousAmbience)}
           loop
           volume={(f) => {
-            const fadeIn = interpolate(f, [0, 40], [0, 1], {
+            const fadeIn = interpolate(f, [0, 36], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             });
             const fadeOut = interpolate(
               f,
-              [durationInFrames - 55, durationInFrames],
+              [durationInFrames - 60, durationInFrames],
               [1, 0],
               { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
             );
@@ -89,146 +90,276 @@ export const MillauViaductV2: React.FC<MillauViaductV2Props> = ({
         />
       )}
 
-      {/* Modern crisp motion-graphics SFX synced to scene & diagram beats */}
+      {/* Layered Documentary Sound Design: Ambience + Transitions + Foley + Engineering + Impacts */}
       {safeSfxVol > 0 && (
         <>
-          {/* Scene 1: Title reveal ping */}
-          <Sequence from={4} durationInFrames={20}>
+          {/* === SCENE 1: Mist Intro (0 - 78f) === */}
+          <Sequence from={0} durationInFrames={80}>
             <Audio
-              src={staticFile("audio/sfx-v2-glass-ping.mp3")}
-              volume={safeSfxVol * 0.75}
+              src={staticFile(STUDIO_SFX_PACK.ambience.windValley)}
+              volume={(f) =>
+                safeSfxVol *
+                0.2 *
+                interpolate(f, [0, 20, 60, 80], [0, 1, 1, 0], {
+                  extrapolateLeft: "clamp",
+                  extrapolateRight: "clamp",
+                })
+              }
+            />
+          </Sequence>
+          <Sequence from={4} durationInFrames={22}>
+            <Audio
+              src={staticFile(STUDIO_SFX_PACK.impacts.bassHitSoft)}
+              volume={safeSfxVol * 0.55}
+            />
+          </Sequence>
+          <Sequence from={8} durationInFrames={20}>
+            <Audio
+              src={staticFile(STUDIO_SFX_PACK.foley.glassConfirm)}
+              volume={safeSfxVol * 0.55}
             />
           </Sequence>
 
-          {/* Scene 2: Flipcard transition -> laser tick -> +13m glass ping */}
-          <Sequence from={64} durationInFrames={16}>
+          {/* === SCENE 2: 343m vs Eiffel Tower (64 - 276f) === */}
+          <Sequence from={62} durationInFrames={18}>
             <Audio
-              src={staticFile("audio/sfx-v2-flipcard.mp3")}
+              src={staticFile(STUDIO_SFX_PACK.transitions.whooshFast)}
+              volume={safeSfxVol * 0.65}
+            />
+          </Sequence>
+          <Sequence from={72} durationInFrames={36}>
+            <Audio
+              src={staticFile(STUDIO_SFX_PACK.foley.paperSlide)}
+              volume={safeSfxVol * 0.45}
+            />
+          </Sequence>
+          <Sequence from={92} durationInFrames={42}>
+            <Audio
+              src={staticFile(STUDIO_SFX_PACK.foley.counterTyping)}
+              volume={safeSfxVol * 0.45}
+            />
+          </Sequence>
+          <Sequence from={162} durationInFrames={18}>
+            <Audio
+              src={staticFile(STUDIO_SFX_PACK.engineering.steelLock)}
+              volume={safeSfxVol * 0.45}
+            />
+          </Sequence>
+          <Sequence from={194} durationInFrames={24}>
+            <Audio
+              src={staticFile(STUDIO_SFX_PACK.uiMicro.laserTick)}
               volume={safeSfxVol * 0.85}
             />
           </Sequence>
-          <Sequence from={90} durationInFrames={10}>
+          <Sequence from={198} durationInFrames={36}>
             <Audio
-              src={staticFile("audio/sfx-v2-laser-tick.mp3")}
-              volume={safeSfxVol * 0.85}
-            />
-          </Sequence>
-          <Sequence from={189} durationInFrames={20}>
-            <Audio
-              src={staticFile("audio/sfx-v2-glass-ping.mp3")}
-              volume={safeSfxVol * 0.9}
+              src={staticFile(STUDIO_SFX_PACK.impacts.dataReveal)}
+              volume={safeSfxVol * 0.65}
             />
           </Sequence>
 
-          {/* Scene 3: France map flipcard -> Millau pin pop -> valley zoom whoosh -> congestion button */}
-          <Sequence from={262} durationInFrames={16}>
+          {/* === SCENE 3: France Route Map & Millau Valley Bottleneck (262 - 692f) === */}
+          <Sequence from={260} durationInFrames={18}>
             <Audio
-              src={staticFile("audio/sfx-v2-flipcard.mp3")}
+              src={staticFile(STUDIO_SFX_PACK.transitions.whooshSwipe)}
+              volume={safeSfxVol * 0.65}
+            />
+          </Sequence>
+          <Sequence from={276} durationInFrames={34}>
+            <Audio
+              src={staticFile(STUDIO_SFX_PACK.foley.pencilDraw)}
+              volume={safeSfxVol * 0.55}
+            />
+          </Sequence>
+          <Sequence from={352} durationInFrames={14}>
+            <Audio
+              src={staticFile(STUDIO_SFX_PACK.foley.mapPinDrop)}
               volume={safeSfxVol * 0.85}
             />
           </Sequence>
-          <Sequence from={350} durationInFrames={12}>
+          <Sequence from={404} durationInFrames={40}>
             <Audio
-              src={staticFile("audio/sfx-v2-bubble-pop.mp3")}
-              volume={safeSfxVol * 0.95}
+              src={staticFile(STUDIO_SFX_PACK.transitions.whooshDeep)}
+              volume={safeSfxVol * 0.65}
             />
           </Sequence>
-          <Sequence from={408} durationInFrames={18}>
+          <Sequence from={415} durationInFrames={260}>
             <Audio
-              src={staticFile("audio/sfx-v2-soft-whoosh.mp3")}
-              volume={safeSfxVol * 0.75}
+              src={staticFile(STUDIO_SFX_PACK.ambience.cityTrafficDistant)}
+              volume={(f) =>
+                safeSfxVol *
+                0.24 *
+                interpolate(f, [0, 30, 220, 260], [0, 1, 1, 0], {
+                  extrapolateLeft: "clamp",
+                  extrapolateRight: "clamp",
+                })
+              }
             />
           </Sequence>
-          <Sequence from={542} durationInFrames={10}>
+          <Sequence from={592} durationInFrames={24}>
             <Audio
-              src={staticFile("audio/sfx-v2-button.mp3")}
+              src={staticFile(STUDIO_SFX_PACK.impacts.dramaticHit)}
+              volume={safeSfxVol * 0.45}
+            />
+          </Sequence>
+          <Sequence from={600} durationInFrames={12}>
+            <Audio
+              src={staticFile(STUDIO_SFX_PACK.foley.digitalTick)}
+              volume={safeSfxVol * 0.7}
+            />
+          </Sequence>
+
+          {/* === SCENE 4: Aerial Viaduct Reveal (678 - 794f) === */}
+          <Sequence from={644} durationInFrames={38}>
+            <Audio
+              src={staticFile(STUDIO_SFX_PACK.transitions.riserShort)}
+              volume={safeSfxVol * 0.45}
+            />
+          </Sequence>
+          <Sequence from={678} durationInFrames={42}>
+            <Audio
+              src={staticFile(STUDIO_SFX_PACK.impacts.bassHitCinematic)}
+              volume={safeSfxVol * 0.65}
+            />
+          </Sequence>
+          <Sequence from={679} durationInFrames={14}>
+            <Audio
+              src={staticFile(STUDIO_SFX_PACK.uiMicro.shutter)}
               volume={safeSfxVol * 0.8}
             />
           </Sequence>
 
-          {/* Scene 4: DSLR shutter snap on aerial photo reveal */}
-          <Sequence from={678} durationInFrames={12}>
+          {/* === SCENE 5: 7 Piers, Steel Deck, 7 Pylons, Cables (780 - 1118f) === */}
+          <Sequence from={778} durationInFrames={18}>
             <Audio
-              src={staticFile("audio/sfx-v2-shutter.mp3")}
-              volume={safeSfxVol * 0.95}
+              src={staticFile(STUDIO_SFX_PACK.transitions.whooshFast)}
+              volume={safeSfxVol * 0.6}
             />
           </Sequence>
-
-          {/* Scene 5: Soft transition -> 7 piers pop sequence -> steel deck flipcard -> 7 pylons pop -> diagonal cables burst */}
-          <Sequence from={780} durationInFrames={16}>
+          <Sequence from={780} durationInFrames={320}>
             <Audio
-              src={staticFile("audio/sfx-v2-soft-whoosh.mp3")}
-              volume={safeSfxVol * 0.7}
+              src={staticFile(STUDIO_SFX_PACK.ambience.riverFlow)}
+              volume={(f) =>
+                safeSfxVol *
+                0.15 *
+                interpolate(f, [0, 30, 280, 320], [0, 1, 1, 0], {
+                  extrapolateLeft: "clamp",
+                  extrapolateRight: "clamp",
+                })
+              }
             />
           </Sequence>
-          <Sequence from={790} durationInFrames={34}>
+          <Sequence from={790} durationInFrames={32}>
             <Audio
-              src={staticFile("audio/sfx-v2-pop-seq.mp3")}
-              volume={safeSfxVol * 0.9}
+              src={staticFile(STUDIO_SFX_PACK.uiMicro.popSeq)}
+              volume={safeSfxVol * 0.75}
             />
           </Sequence>
-          <Sequence from={864} durationInFrames={16}>
+          <Sequence from={862} durationInFrames={20}>
             <Audio
-              src={staticFile("audio/sfx-v2-flipcard.mp3")}
-              volume={safeSfxVol * 0.85}
+              src={staticFile(STUDIO_SFX_PACK.transitions.cardSlideUp)}
+              volume={safeSfxVol * 0.65}
             />
           </Sequence>
-          <Sequence from={938} durationInFrames={34}>
+          <Sequence from={888} durationInFrames={22}>
             <Audio
-              src={staticFile("audio/sfx-v2-pop-seq.mp3")}
-              volume={safeSfxVol * 0.85}
+              src={staticFile(STUDIO_SFX_PACK.engineering.steelLock)}
+              volume={safeSfxVol * 0.5}
+            />
+          </Sequence>
+          <Sequence from={936} durationInFrames={22}>
+            <Audio
+              src={staticFile(STUDIO_SFX_PACK.engineering.metalClank)}
+              volume={safeSfxVol * 0.5}
             />
           </Sequence>
           <Sequence from={996} durationInFrames={28}>
             <Audio
-              src={staticFile("audio/sfx-v2-keycap-burst.mp3")}
-              volume={safeSfxVol * 0.75}
+              src={staticFile(STUDIO_SFX_PACK.uiMicro.keycapBurst)}
+              volume={safeSfxVol * 0.7}
+            />
+          </Sequence>
+          <Sequence from={1030} durationInFrames={16}>
+            <Audio
+              src={staticFile(STUDIO_SFX_PACK.engineering.mechanicalSwitch)}
+              volume={safeSfxVol * 0.6}
             />
           </Sequence>
 
-          {/* Scene 6: Cable-stayed diagram transition + callout clicks */}
-          <Sequence from={1104} durationInFrames={16}>
+          {/* === SCENE 6: Cable-Stayed Force Diagram (1104 - 1218f) === */}
+          <Sequence from={1102} durationInFrames={18}>
             <Audio
-              src={staticFile("audio/sfx-v2-soft-whoosh.mp3")}
-              volume={safeSfxVol * 0.75}
+              src={staticFile(STUDIO_SFX_PACK.transitions.whooshSwipe)}
+              volume={safeSfxVol * 0.65}
+            />
+          </Sequence>
+          <Sequence from={1112} durationInFrames={42}>
+            <Audio
+              src={staticFile(STUDIO_SFX_PACK.engineering.electricPulse)}
+              volume={(f) =>
+                safeSfxVol *
+                0.32 *
+                interpolate(f, [0, 10, 30, 42], [0, 1, 1, 0], {
+                  extrapolateLeft: "clamp",
+                  extrapolateRight: "clamp",
+                })
+              }
             />
           </Sequence>
           <Sequence from={1114} durationInFrames={12}>
             <Audio
-              src={staticFile("audio/sfx-v2-ui-click.mp3")}
-              volume={safeSfxVol * 0.9}
+              src={staticFile(STUDIO_SFX_PACK.foley.popIn)}
+              volume={safeSfxVol * 0.75}
             />
           </Sequence>
-          <Sequence from={1128} durationInFrames={10}>
+          <Sequence from={1128} durationInFrames={12}>
             <Audio
-              src={staticFile("audio/sfx-v2-button.mp3")}
-              volume={safeSfxVol * 0.85}
+              src={staticFile(STUDIO_SFX_PACK.uiMicro.uiClick)}
+              volume={safeSfxVol * 0.8}
             />
           </Sequence>
-          <Sequence from={1142} durationInFrames={10}>
+          <Sequence from={1142} durationInFrames={12}>
             <Audio
-              src={staticFile("audio/sfx-v2-pop.mp3")}
-              volume={safeSfxVol * 0.9}
+              src={staticFile(STUDIO_SFX_PACK.foley.mapPinDrop)}
+              volume={safeSfxVol * 0.8}
             />
           </Sequence>
 
-          {/* Scene 7: DSLR shutter on panoramic finale -> laser tick -> success bell */}
-          <Sequence from={1204} durationInFrames={12}>
+          {/* === SCENE 7: Panoramic Finale 2,460m & 343m (1204 - 1500f) === */}
+          <Sequence from={1202} durationInFrames={38}>
             <Audio
-              src={staticFile("audio/sfx-v2-shutter.mp3")}
-              volume={safeSfxVol * 0.95}
+              src={staticFile(STUDIO_SFX_PACK.transitions.whooshDeep)}
+              volume={safeSfxVol * 0.65}
             />
           </Sequence>
-          <Sequence from={1222} durationInFrames={10}>
+          <Sequence from={1205} durationInFrames={14}>
             <Audio
-              src={staticFile("audio/sfx-v2-laser-tick.mp3")}
-              volume={safeSfxVol * 0.85}
+              src={staticFile(STUDIO_SFX_PACK.uiMicro.shutter)}
+              volume={safeSfxVol * 0.8}
             />
           </Sequence>
-          <Sequence from={1310} durationInFrames={26}>
+          <Sequence from={1224} durationInFrames={32}>
             <Audio
-              src={staticFile("audio/sfx-v2-success-bell.mp3")}
-              volume={safeSfxVol * 0.95}
+              src={staticFile(STUDIO_SFX_PACK.foley.markerSwipe)}
+              volume={safeSfxVol * 0.55}
+            />
+          </Sequence>
+          <Sequence from={1310} durationInFrames={22}>
+            <Audio
+              src={staticFile(STUDIO_SFX_PACK.impacts.bassHitSoft)}
+              volume={safeSfxVol * 0.6}
+            />
+          </Sequence>
+          <Sequence from={1312} durationInFrames={20}>
+            <Audio
+              src={staticFile(STUDIO_SFX_PACK.foley.glassConfirm)}
+              volume={safeSfxVol * 0.75}
+            />
+          </Sequence>
+          <Sequence from={1409} durationInFrames={26}>
+            <Audio
+              src={staticFile(STUDIO_SFX_PACK.foley.softBell)}
+              volume={safeSfxVol * 0.65}
             />
           </Sequence>
         </>

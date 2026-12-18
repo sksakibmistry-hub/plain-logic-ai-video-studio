@@ -62,7 +62,7 @@ export const ViaductRevealScene: React.FC<{ duration: number }> = ({
               height: "100%",
               objectFit: "cover",
               objectPosition: "50% 48%",
-              filter: "saturate(1.12) contrast(1.06)",
+              filter: "saturate(1.14) contrast(1.06)",
             }}
           />
           <AbsoluteFill
@@ -104,7 +104,8 @@ export const ViaductRevealScene: React.FC<{ duration: number }> = ({
 
 /**
  * Scene 5: Colourful layered 2D Tarn Valley anatomy construction
- * with clean single centered phase header (zero corner widgets).
+ * featuring authentic split-Y concrete piers, continuous steel deck,
+ * 7 steel pylons, diagonal stay cables, and animated vehicles.
  */
 export const StructuralAnatomyScene: React.FC<{ duration: number }> = ({
   duration,
@@ -213,14 +214,25 @@ export const StructuralAnatomyScene: React.FC<{ duration: number }> = ({
                 );
                 const baseY = PIER_BASE_Y[idx];
                 const topY = baseY - (baseY - DECK_Y) * localP;
+                const splitPointY = topY + (baseY - topY) * 0.28;
                 return (
                   <g key={`pier-${x}`}>
+                    {/* Lower concrete shaft */}
                     <polygon
-                      points={`${x - 20},${baseY} ${x},${baseY} ${x},${topY} ${x - 13},${topY}`}
+                      points={`${x - 20},${baseY} ${x},${baseY} ${x},${splitPointY} ${x - 14},${splitPointY}`}
                       fill="url(#s5h-concrete-light)"
                     />
                     <polygon
-                      points={`${x},${baseY} ${x + 20},${baseY} ${x + 13},${topY} ${x},${topY}`}
+                      points={`${x},${baseY} ${x + 20},${baseY} ${x + 14},${splitPointY} ${x},${splitPointY}`}
+                      fill="url(#s5h-concrete-shadow)"
+                    />
+                    {/* Split-Y upper concrete forks */}
+                    <polygon
+                      points={`${x - 14},${splitPointY} ${x - 3},${splitPointY} ${x - 14},${topY} ${x - 23},${topY}`}
+                      fill="url(#s5h-concrete-light)"
+                    />
+                    <polygon
+                      points={`${x + 3},${splitPointY} ${x + 14},${splitPointY} ${x + 23},${topY} ${x + 14},${topY}`}
                       fill="url(#s5h-concrete-shadow)"
                     />
                     <circle cx={x} cy={baseY + 26} r="17" fill="#071121" stroke="#38bdf8" strokeWidth="2" opacity={localP} />
@@ -354,8 +366,11 @@ export const CableStayedForceScene: React.FC<{ duration: number }> = ({
             <path d="M 0 885 Q 960 855, 1920 885 L 1920 1080 L 0 1080 Z" fill="#06281e" />
 
             <g filter="url(#s6h-shadow)">
-              <polygon points="905,890 960,890 960,575 922,575" fill="url(#s6h-concrete-light)" />
-              <polygon points="960,890 1015,890 998,575 960,575" fill="url(#s6h-concrete-shadow)" />
+              {/* Lower shaft + split-Y upper concrete pier */}
+              <polygon points="905,890 960,890 960,670 918,670" fill="url(#s6h-concrete-light)" />
+              <polygon points="960,890 1015,890 1002,670 960,670" fill="url(#s6h-concrete-shadow)" />
+              <polygon points="918,670 948,670 924,575 896,575" fill="url(#s6h-concrete-light)" />
+              <polygon points="972,670 1002,670 1024,575 996,575" fill="url(#s6h-concrete-shadow)" />
 
               <rect x="180" y="550" width="1560" height="28" rx="6" fill="url(#s6h-steel-deck)" />
 
@@ -504,7 +519,7 @@ export const PanoramicFinaleScene: React.FC<{ duration: number }> = ({
               height: "100%",
               objectFit: "cover",
               objectPosition: "50% 45%",
-              filter: "saturate(1.15) contrast(1.06)",
+              filter: "saturate(1.16) contrast(1.06)",
             }}
           />
           <AbsoluteFill
@@ -515,7 +530,6 @@ export const PanoramicFinaleScene: React.FC<{ duration: number }> = ({
           />
         </ParallaxLayer>
 
-        {/* Integrated inline dimension curves & badges directly over the bridge */}
         <ParallaxLayer depth={1.0}>
           <svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
             <StudioSvgDefs prefix="s7" />
@@ -529,7 +543,6 @@ export const PanoramicFinaleScene: React.FC<{ duration: number }> = ({
               filter="url(#s7-glow)"
             />
 
-            {/* 2,460 m inline badge floating cleanly above the center span */}
             <g opacity={Math.min(1, spanDraw * 2)}>
               <rect
                 x="835"
@@ -564,7 +577,6 @@ export const PanoramicFinaleScene: React.FC<{ duration: number }> = ({
               </text>
             </g>
 
-            {/* Vertical 343m ruler & badge directly beside the foreground mast */}
             <g opacity={heightReveal}>
               <line
                 x1="418"

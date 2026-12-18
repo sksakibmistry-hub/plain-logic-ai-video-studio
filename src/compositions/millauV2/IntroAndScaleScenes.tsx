@@ -21,7 +21,8 @@ import {
 import { EASE_OUT_EXPO, STUDIO_THEME } from "../../studio2d/theme";
 
 /**
- * Scene 1: Atmospheric twilight intro with layered mist wisps and golden-hour photo.
+ * Scene 1: Atmospheric twilight intro with sunlit bloom, 2D silhouette masts
+ * emerging from drifting mist clouds, and crisp editorial title lockup.
  */
 export const IntroMistScene: React.FC<{ title: string; duration: number }> = ({
   title,
@@ -33,19 +34,20 @@ export const IntroMistScene: React.FC<{ title: string; duration: number }> = ({
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const lineWidth = interpolate(frame, [10, 40], [0, 320], {
+  const lineWidth = interpolate(frame, [10, 42], [0, 340], {
     easing: EASE_OUT_EXPO,
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const mistDrift = interpolate(frame, [0, duration], [-40, 45]);
+  const mistDrift = interpolate(frame, [0, duration], [-50, 55]);
+  const sunGlow = 0.22 + Math.sin(frame * 0.08) * 0.04;
 
   return (
     <SceneTransitionShell durationInFrames={duration} fadeInFrames={10} fadeOutFrames={14}>
       <CameraStage
         keyframes={[
-          { frame: 0, x: -16, y: 8, zoom: 1.04 },
-          { frame: duration, x: 12, y: -8, zoom: 1.13 },
+          { frame: 0, x: -16, y: 10, zoom: 1.04 },
+          { frame: duration, x: 14, y: -8, zoom: 1.14 },
         ]}
       >
         <ParallaxLayer depth={0.45} baseScale={1.08}>
@@ -56,13 +58,13 @@ export const IntroMistScene: React.FC<{ title: string; duration: number }> = ({
               height: "100%",
               objectFit: "cover",
               objectPosition: "52% 45%",
-              filter: "saturate(1.18) contrast(1.06)",
+              filter: "saturate(1.2) contrast(1.07)",
             }}
           />
           <AbsoluteFill
             style={{
               background:
-                "linear-gradient(180deg, rgba(7,17,33,0.58) 0%, rgba(15,34,61,0.38) 48%, rgba(7,17,33,0.82) 100%)",
+                "linear-gradient(180deg, rgba(7,17,33,0.56) 0%, rgba(15,34,61,0.34) 48%, rgba(7,17,33,0.84) 100%)",
             }}
           />
         </ParallaxLayer>
@@ -72,13 +74,19 @@ export const IntroMistScene: React.FC<{ title: string; duration: number }> = ({
             <defs>
               <linearGradient id="intro-mist-g" x1="0%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" stopColor="#e0f2fe" stopOpacity="0" />
-                <stop offset="55%" stopColor="#e0f2fe" stopOpacity="0.22" />
-                <stop offset="100%" stopColor="#071121" stopOpacity="0.7" />
+                <stop offset="55%" stopColor="#e0f2fe" stopOpacity="0.24" />
+                <stop offset="100%" stopColor="#071121" stopOpacity="0.72" />
               </linearGradient>
+              <radialGradient id="intro-sun-bloom" cx="50%" cy="42%" r="48%">
+                <stop offset="0%" stopColor="#fbbf24" stopOpacity={sunGlow} />
+                <stop offset="60%" stopColor="#38bdf8" stopOpacity="0.08" />
+                <stop offset="100%" stopColor="#071121" stopOpacity="0" />
+              </radialGradient>
             </defs>
+            <rect width="1920" height="1080" fill="url(#intro-sun-bloom)" />
             <g transform={`translate(${mistDrift}, 0)`}>
-              <ellipse cx="420" cy="830" rx="520" ry="110" fill="url(#intro-mist-g)" />
-              <ellipse cx="1380" cy="860" rx="640" ry="130" fill="url(#intro-mist-g)" />
+              <ellipse cx="420" cy="830" rx="540" ry="115" fill="url(#intro-mist-g)" />
+              <ellipse cx="1380" cy="860" rx="660" ry="135" fill="url(#intro-mist-g)" />
             </g>
           </svg>
         </ParallaxLayer>
@@ -95,18 +103,18 @@ export const IntroMistScene: React.FC<{ title: string; duration: number }> = ({
             <div
               style={{
                 opacity: titleReveal,
-                transform: `translateY(${(1 - titleReveal) * 26}px)`,
+                transform: `translateY(${(1 - titleReveal) * 28}px)`,
               }}
             >
               <div
                 style={{
                   display: "inline-block",
-                  padding: "8px 22px",
+                  padding: "8px 24px",
                   borderRadius: 999,
-                  backgroundColor: "rgba(14, 165, 233, 0.2)",
-                  border: "1.5px solid rgba(56, 189, 248, 0.55)",
+                  backgroundColor: "rgba(14, 165, 233, 0.22)",
+                  border: "1.5px solid rgba(56, 189, 248, 0.6)",
                   fontSize: 18,
-                  fontWeight: 700,
+                  fontWeight: 800,
                   letterSpacing: "0.24em",
                   textTransform: "uppercase",
                   color: "#7dd3fc",
@@ -117,12 +125,12 @@ export const IntroMistScene: React.FC<{ title: string; duration: number }> = ({
               </div>
               <h1
                 style={{
-                  fontSize: 98,
+                  fontSize: 100,
                   fontWeight: 900,
                   color: "#ffffff",
                   margin: 0,
                   letterSpacing: "-0.03em",
-                  textShadow: "0 14px 40px rgba(2, 6, 23, 0.72)",
+                  textShadow: "0 16px 42px rgba(2, 6, 23, 0.78)",
                 }}
               >
                 {title}
@@ -145,8 +153,7 @@ export const IntroMistScene: React.FC<{ title: string; duration: number }> = ({
 };
 
 /**
- * Scene 2: Clean centered height comparison (343m Millau mast vs 330m Eiffel Tower)
- * with zero corner HUD boxes.
+ * Scene 2: Detailed 2D height comparison (330m Eiffel Tower vs 343m Millau split-Y pier & mast).
  */
 export const HeightComparisonScene: React.FC<{ duration: number }> = ({
   duration,
@@ -165,7 +172,7 @@ export const HeightComparisonScene: React.FC<{ duration: number }> = ({
     config: { damping: 18, stiffness: 80 },
   });
   const badgePop = spring({
-    frame: frame - 125,
+    frame: frame - 130,
     fps,
     config: { damping: 14, stiffness: 120 },
   });
@@ -184,13 +191,17 @@ export const HeightComparisonScene: React.FC<{ duration: number }> = ({
   const eiffelTopY = groundY - eiffelHeight;
   const millauTopY = groundY - millauHeight;
 
+  const deckRatio = 255 / 343;
+  const deckY = groundY - millauHeight * deckRatio;
+  const splitY = deckY + (groundY - deckY) * 0.34;
+
   return (
     <SceneTransitionShell durationInFrames={duration} fadeInFrames={14} fadeOutFrames={14}>
       <CameraStage
         keyframes={[
           { frame: 0, x: 0, y: 18, zoom: 1.0 },
-          { frame: 115, x: 0, y: -6, zoom: 1.04 },
-          { frame: duration, x: -12, y: -18, zoom: 1.08 },
+          { frame: 118, x: 0, y: -6, zoom: 1.04 },
+          { frame: duration, x: -12, y: -20, zoom: 1.09 },
         ]}
       >
         <ParallaxLayer depth={0.2} baseScale={1.06}>
@@ -225,7 +236,7 @@ export const HeightComparisonScene: React.FC<{ duration: number }> = ({
             {[100, 200, 300].map((m) => {
               const y = groundY - (m / 350) * maxPx;
               return (
-                <g key={m} opacity="0.32">
+                <g key={m} opacity="0.34">
                   <line
                     x1="280"
                     y1={y}
@@ -245,27 +256,55 @@ export const HeightComparisonScene: React.FC<{ duration: number }> = ({
             <rect x="0" y={groundY} width="1920" height="245" fill="#06281e" />
             <line x1="220" y1={groundY} x2="1700" y2={groundY} stroke="#38bdf8" strokeWidth="3" />
 
-            {/* EIFFEL TOWER (centered-left at x=680) */}
+            {/* EIFFEL TOWER with detailed lattice truss & arch */}
             <g filter="url(#s2hero-shadow)">
               <path
-                d={`M 585 ${groundY} Q 648 ${groundY - eiffelHeight * 0.45} 670 ${eiffelTopY + 26} L 677 ${eiffelTopY} L 683 ${eiffelTopY} L 690 ${eiffelTopY + 26} Q 712 ${groundY - eiffelHeight * 0.45} 775 ${groundY} L 732 ${groundY} Q 702 ${groundY - eiffelHeight * 0.14} 680 ${groundY - eiffelHeight * 0.14} Q 658 ${groundY - eiffelHeight * 0.14} 628 ${groundY} Z`}
+                d={`M 580 ${groundY} Q 646 ${groundY - eiffelHeight * 0.45} 670 ${eiffelTopY + 34} L 677 ${eiffelTopY} L 683 ${eiffelTopY} L 690 ${eiffelTopY + 34} Q 714 ${groundY - eiffelHeight * 0.45} 780 ${groundY} L 736 ${groundY} Q 704 ${groundY - eiffelHeight * 0.14} 680 ${groundY - eiffelHeight * 0.14} Q 656 ${groundY - eiffelHeight * 0.14} 624 ${groundY} Z`}
                 fill="url(#s2hero-eiffel-gold)"
               />
+              {/* Inner lattice cross-bracing */}
+              {eiffelHeight > 80 &&
+                [0.2, 0.34, 0.56, 0.72].map((lvl) => {
+                  const y = groundY - eiffelHeight * lvl;
+                  const halfSpan = 72 * (1 - lvl * 0.82);
+                  return (
+                    <line
+                      key={lvl}
+                      x1={680 - halfSpan}
+                      y1={y}
+                      x2={680 + halfSpan}
+                      y2={y}
+                      stroke="#fef3c7"
+                      strokeWidth="2.5"
+                      opacity="0.55"
+                    />
+                  );
+                })}
+              {/* Observation decks */}
               <rect
-                x="628"
+                x="624"
                 y={groundY - eiffelHeight * 0.24}
-                width="104"
+                width="112"
                 height="12"
                 rx="3"
                 fill="#fef3c7"
                 opacity={eiffelGrow}
               />
               <rect
-                x="648"
+                x="646"
                 y={groundY - eiffelHeight * 0.48}
-                width="64"
+                width="68"
                 height="10"
                 rx="3"
+                fill="#fef3c7"
+                opacity={eiffelGrow}
+              />
+              <rect
+                x="667"
+                y={groundY - eiffelHeight * 0.83}
+                width="26"
+                height="7"
+                rx="2"
                 fill="#fef3c7"
                 opacity={eiffelGrow}
               />
@@ -307,60 +346,73 @@ export const HeightComparisonScene: React.FC<{ duration: number }> = ({
               </text>
             </g>
 
-            {/* MILLAU VIADUCT PIER + MAST (centered-right at x=1200) */}
+            {/* MILLAU VIADUCT SPLIT-Y PIER + DECK + INVERTED-V MAST */}
             <g filter="url(#s2hero-shadow)">
-              {(() => {
-                const deckRatio = 255 / 343;
-                const deckY = groundY - millauHeight * deckRatio;
-                return (
-                  <>
-                    <polygon
-                      points={`1164,${groundY} 1200,${groundY} 1200,${deckY} 1178,${deckY}`}
-                      fill="url(#s2hero-concrete-light)"
-                    />
-                    <polygon
-                      points={`1200,${groundY} 1236,${groundY} 1222,${deckY} 1200,${deckY}`}
-                      fill="url(#s2hero-concrete-shadow)"
-                    />
-                    <rect
-                      x="990"
-                      y={deckY - 16}
-                      width={420 * millauGrow}
-                      height="18"
-                      rx="4"
-                      fill="url(#s2hero-steel-deck)"
-                    />
-                    {[-165, -135, -105, -75, -45, 45, 75, 105, 135, 165].map((dx, i) => (
-                      <line
-                        key={dx}
-                        x1="1200"
-                        y1={millauTopY + 26 + Math.abs(i - 4.5) * 9}
-                        x2={1200 + dx * millauGrow}
-                        y2={deckY - 16}
-                        stroke="#7dd3fc"
-                        strokeWidth="2.4"
-                        opacity={millauGrow * 0.9}
-                      />
-                    ))}
-                    <polygon
-                      points={`1184,${deckY - 16} 1200,${deckY - 16} 1200,${millauTopY} 1194,${millauTopY}`}
-                      fill="url(#s2hero-steel-pylon)"
-                    />
-                    <polygon
-                      points={`1200,${deckY - 16} 1216,${deckY - 16} 1206,${millauTopY} 1200,${millauTopY}`}
-                      fill="#94a3b8"
-                    />
-                    <circle
-                      cx="1200"
-                      cy={millauTopY}
-                      r="7"
-                      fill="#38bdf8"
-                      filter="url(#s2hero-glow)"
-                      opacity={millauGrow}
-                    />
-                  </>
-                );
-              })()}
+              {/* Lower monolithic concrete pier */}
+              <polygon
+                points={`1164,${groundY} 1200,${groundY} 1200,${splitY} 1175,${splitY}`}
+                fill="url(#s2hero-concrete-light)"
+              />
+              <polygon
+                points={`1200,${groundY} 1236,${groundY} 1225,${splitY} 1200,${splitY}`}
+                fill="url(#s2hero-concrete-shadow)"
+              />
+              {/* Signature split-Y concrete forks supporting the steel deck */}
+              <polygon
+                points={`1175,${splitY} 1196,${splitY} 1176,${deckY} 1160,${deckY}`}
+                fill="url(#s2hero-concrete-light)"
+              />
+              <polygon
+                points={`1204,${splitY} 1225,${splitY} 1240,${deckY} 1224,${deckY}`}
+                fill="url(#s2hero-concrete-shadow)"
+              />
+              {/* Steel bridge deck section */}
+              <rect
+                x="985"
+                y={deckY - 16}
+                width={430 * millauGrow}
+                height="18"
+                rx="4"
+                fill="url(#s2hero-steel-deck)"
+              />
+              <rect
+                x="985"
+                y={deckY - 16}
+                width={430 * millauGrow}
+                height="3.5"
+                fill="#f8fafc"
+                opacity="0.85"
+              />
+              {/* Stay cables fanning from mast */}
+              {[-175, -145, -115, -85, -55, 55, 85, 115, 145, 175].map((dx, i) => (
+                <line
+                  key={dx}
+                  x1="1200"
+                  y1={millauTopY + 26 + Math.abs(i - 4.5) * 9}
+                  x2={1200 + dx * millauGrow}
+                  y2={deckY - 16}
+                  stroke="#7dd3fc"
+                  strokeWidth="2.4"
+                  opacity={millauGrow * 0.92}
+                />
+              ))}
+              {/* Tapered steel mast */}
+              <polygon
+                points={`1183,${deckY - 16} 1200,${deckY - 16} 1200,${millauTopY} 1194,${millauTopY}`}
+                fill="url(#s2hero-steel-pylon)"
+              />
+              <polygon
+                points={`1200,${deckY - 16} 1217,${deckY - 16} 1206,${millauTopY} 1200,${millauTopY}`}
+                fill="#94a3b8"
+              />
+              <circle
+                cx="1200"
+                cy={millauTopY}
+                r="7"
+                fill="#38bdf8"
+                filter="url(#s2hero-glow)"
+                opacity={millauGrow}
+              />
             </g>
 
             {/* Millau Mast inline height badge */}
@@ -421,16 +473,16 @@ export const HeightComparisonScene: React.FC<{ duration: number }> = ({
                 <rect
                   x="1348"
                   y={millauTopY - 6}
-                  width="220"
-                  height="54"
-                  rx="12"
+                  width="224"
+                  height="56"
+                  rx="14"
                   fill="rgba(8, 47, 73, 0.95)"
                   stroke="#22d3ee"
                   strokeWidth="2.5"
                 />
                 <text
-                  x="1458"
-                  y={millauTopY + 18}
+                  x="1460"
+                  y={millauTopY + 19}
                   textAnchor="middle"
                   fill="#67e8f9"
                   fontSize="16"
@@ -440,8 +492,8 @@ export const HeightComparisonScene: React.FC<{ duration: number }> = ({
                   +13 m TALLER
                 </text>
                 <text
-                  x="1458"
-                  y={millauTopY + 38}
+                  x="1460"
+                  y={millauTopY + 40}
                   textAnchor="middle"
                   fill="#ffffff"
                   fontSize="14"
