@@ -12,6 +12,7 @@ import { CanakkaleBridge } from "./compositions/CanakkaleBridge";
 import { HongKongZhuhaiMacaoBridge } from "./compositions/HongKongZhuhaiMacaoBridge";
 import { AkashiKaikyoBridge } from "./compositions/AkashiKaikyoBridge";
 import { ZhangjiajieGlassBridge } from "./compositions/ZhangjiajieGlassBridge";
+import { LangkawiSkyBridge } from "./compositions/LangkawiSkyBridge";
 import { GoldenGateShort } from "./compositions/GoldenGateShort";
 import {
   ThreeGorgesDam,
@@ -220,6 +221,21 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
         defaultProps={{
           title: "Zhangjiajie Grand Canyon Glass Bridge",
+          voiceoverVolume: 1.0,
+          backgroundMusicVolume: 0.09,
+          sfxVolume: 0.34,
+          showSubtitles: true,
+        }}
+      />
+      <Composition
+        id="LangkawiSkyBridge"
+        component={LangkawiSkyBridge}
+        durationInFrames={1275}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          title: "Langkawi Sky Bridge",
           voiceoverVolume: 1.0,
           backgroundMusicVolume: 0.09,
           sfxVolume: 0.34,
