@@ -79,6 +79,23 @@ export const StudioSvgDefs: React.FC<SvgDefsProps> = ({ prefix }) => (
       <stop offset="100%" stopColor="#78350f" />
     </linearGradient>
 
+    {/* Sea strait & crimson-white steel tower gradients */}
+    <linearGradient id={`${prefix}-sea-strait`} x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stopColor="#0284c7" />
+      <stop offset="55%" stopColor="#0369a1" />
+      <stop offset="100%" stopColor="#082f49" />
+    </linearGradient>
+    <linearGradient id={`${prefix}-tower-crimson`} x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stopColor="#ef4444" />
+      <stop offset="55%" stopColor="#dc2626" />
+      <stop offset="100%" stopColor="#991b1b" />
+    </linearGradient>
+    <linearGradient id={`${prefix}-tower-white`} x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stopColor="#ffffff" />
+      <stop offset="60%" stopColor="#e2e8f0" />
+      <stop offset="100%" stopColor="#94a3b8" />
+    </linearGradient>
+
     {/* Soft documentary drop shadow */}
     <filter id={`${prefix}-shadow`} x="-20%" y="-20%" width="140%" height="140%">
       <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#020617" floodOpacity="0.45" />
