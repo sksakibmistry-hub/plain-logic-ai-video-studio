@@ -44,6 +44,7 @@ export const STUDIO_SFX_PACK = {
     curiousAmbience: "audio/pack/music/curious-ambience.mp3",
     morningPianoAmbient: "audio/pack/music/morning-piano-ambient.mp3",
     mellowDocumentary: "audio/pack/music/mellow-documentary.mp3",
+    plainLogic6m04s: "audio/pack/music/plain-logic-documentary-6m04s.mp3",
   },
   uiMicro: {
     laserTick: "audio/sfx-v2-laser-tick.mp3",

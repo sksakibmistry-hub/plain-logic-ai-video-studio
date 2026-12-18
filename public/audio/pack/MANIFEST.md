@@ -43,3 +43,4 @@ All 30 audio assets in this pack are **CC0 1.0 Universal (Public Domain)**—saf
 - `curious-ambience.mp3` — Curious minimal documentary bed (Freesound `503244` by Reg1n0ld, CC0 1.0)
 - `morning-piano-ambient.mp3` — Warm inspiring piano ambience (Freesound `582038` by Bigvegie, CC0 1.0)
 - `mellow-documentary.mp3` — Calm neutral underscore (Freesound `632681` by bainmack, CC0 1.0)
+- `plain-logic-documentary-6m04s.mp3` — Custom 6m04s (`364s`) evolving marimba, felt piano & warm synth pad underscore (Plain Logic original, CC0)
