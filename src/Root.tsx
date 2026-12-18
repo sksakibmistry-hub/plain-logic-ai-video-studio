@@ -13,6 +13,7 @@ import { HongKongZhuhaiMacaoBridge } from "./compositions/HongKongZhuhaiMacaoBri
 import { AkashiKaikyoBridge } from "./compositions/AkashiKaikyoBridge";
 import { ZhangjiajieGlassBridge } from "./compositions/ZhangjiajieGlassBridge";
 import { LangkawiSkyBridge } from "./compositions/LangkawiSkyBridge";
+import { ForthBridge } from "./compositions/ForthBridge";
 import { GoldenGateShort } from "./compositions/GoldenGateShort";
 import {
   ThreeGorgesDam,
@@ -236,6 +237,21 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
         defaultProps={{
           title: "Langkawi Sky Bridge",
+          voiceoverVolume: 1.0,
+          backgroundMusicVolume: 0.09,
+          sfxVolume: 0.34,
+          showSubtitles: true,
+        }}
+      />
+      <Composition
+        id="ForthBridge"
+        component={ForthBridge}
+        durationInFrames={2025}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          title: "Forth Bridge, Scotland",
           voiceoverVolume: 1.0,
           backgroundMusicVolume: 0.09,
           sfxVolume: 0.34,
